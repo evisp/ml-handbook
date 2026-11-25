@@ -1,10 +1,13 @@
 # Projects
 
-Don't learn tech. Build it.
+Every few weeks the lectures stop and you build something. Projects are where
+the ideas stop being words on a page and start being decisions you have to
+defend.
 
-Every few weeks we make sure you ship something. You get a spec and a
-team, you build something that runs, and you defend it in front of the cohort.
-
+They work the same way each time. You get a spec, you work in a small group,
+you produce something that runs, and then you stand in front of the cohort and
+answer questions about it. The questions are published with the spec, so you
+know from day one what you will be asked.
 
 <div class="grid cards" markdown>
 
@@ -58,6 +61,19 @@ team, you build something that runs, and you defend it in front of the cohort.
     <span class="badge">2 December</span>
 
     [Open the brief](beat-the-baseline.md)
+
+-   :material-rocket-launch-outline: **Final project: Build something real**
+
+    ---
+
+    Choose your own data and one of three tracks: ship a model, find the
+    structure, or build an analysis tool. Then show it working live.
+
+    <span class="badge badge--time">Six weeks</span>
+    <span class="badge">Teams of 2 or 3</span>
+    <span class="badge">5 January</span>
+
+    [Open the brief](final-project.md)
 
 </div>
 

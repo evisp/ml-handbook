@@ -142,3 +142,4 @@ __cache__/
 images/
 videos/
 
+.venv/

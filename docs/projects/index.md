@@ -62,6 +62,17 @@ know from day one what you will be asked.
 
     [Open the brief](beat-the-baseline.md)
 
+-   :material-shape-outline: **Project 5: What is in here?**
+
+    ---
+
+    Five datasets with the answers taken away. Find the groups, prove they are
+    not an accident, and name them honestly.
+
+    <span class="badge badge--time">Due 23 December</span>
+    <span class="badge">Groups of 2 or 3</span>
+    <span class="badge">23 December</span>
+
 -   :material-rocket-launch-outline: **Final project: Build something real**
 
     ---

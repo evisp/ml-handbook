@@ -792,10 +792,11 @@ itself to mean something rather than just to rank, look at
 
 ## Next
 
-Everything so far has needed a target column. The next two projects ask what you
-can learn when nobody gave you one.
+Linear models and trees fail in opposite ways, and the next page is the one
+that explains why, along with how to choose the settings for either of them
+without fooling yourself.
 
-[Unsupervised Learning](unsupervised-learning.md){ .h-button }
+[Bias, Variance and Tuning](bias-variance.md){ .h-button }
 
 Worth your time: the
 [scikit-learn ensembles guide](https://scikit-learn.org/stable/modules/ensemble.html)

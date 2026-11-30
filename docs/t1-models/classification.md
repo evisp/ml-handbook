@@ -2,7 +2,7 @@
 
 <span class="badge badge--time">70 min</span>
 <span class="badge badge--level">Classic models</span>
-<span class="badge">The map for this group</span>
+<span class="badge">Start here</span>
 
 This page teaches no algorithm. It is the map you will read the next four
 projects against, so that each one feels like filling in a region rather than

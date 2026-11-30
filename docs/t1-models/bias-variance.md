@@ -2,7 +2,7 @@
 
 <span class="badge badge--time">70 min</span>
 <span class="badge badge--level">Classic models</span>
-<span class="badge">Reference, no tasks</span>
+<span class="badge">Needs: Linear Models, Tree-Based Models</span>
 
 Every page in this group has had a knob that trades fit against stability: alpha,
 C, gamma, max_depth, ccp_alpha, learning rate. They are all the same knob. This
@@ -491,34 +491,6 @@ When the decisions themselves need an honest estimate, **nested
 cross-validation** puts a search inside every outer fold. It is expensive and
 worth knowing the name of, and for the projects in this group a single held back
 test set is enough.
-
-
-## Keeping what you built
-
-A tuned model that only exists in a notebook kernel is not a result.
-
-```python
-import joblib
-
-joblib.dump(search.best_estimator_, "models/churn_pipeline.joblib")
-model = joblib.load("models/churn_pipeline.joblib")
-print(model.predict(X_test[:5]))
-```
-
-Save `best_estimator_`, not the search object, and note that it is the whole
-pipeline: scaler, encoder and model together. Load it somewhere else and it
-transforms raw columns exactly the way it did during training, which is the
-point of having built it as one object.
-
-!!! warning "A saved model is a snapshot of three things"
-
-    The code, the data it was trained on, and the library versions. Load a
-    pipeline saved by a different scikit-learn version and it may warn, misbehave
-    or refuse.
-
-    Save the version alongside it, in a filename or a small text file. This is
-    the same reproducibility problem from the Data Preprocessing page, now
-    applied to the model rather than the data.
 
 ## When it goes wrong
 

@@ -231,6 +231,7 @@ nav:
           - Bias, variance and tuning: t1-models/bias-variance.md
           - Unsupervised Learning: t1-models/unsupervised-learning.md
           - Clustering: t1-models/clustering.md
+          - Dimensionality Reduction: t1-models/dimensionality-reduction.md
 
   - Projects:
       - projects/index.md

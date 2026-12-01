@@ -241,3 +241,7 @@ nav:
       - Beat the baseline: projects/beat-the-baseline.md
       - What is in here: projects/what-is-in-here.md
       - Final project: projects/final-project.md
+
+  - Interview prep:
+      - interview-prep/index.md
+      - Classic models: interview-prep/classic-models.md

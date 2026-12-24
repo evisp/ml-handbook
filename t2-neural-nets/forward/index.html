@@ -1,0 +1,4068 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A practical, project-based machine learning curriculum for Holberton School Albania. Real projects, real skills, real careers.">
+      
+      
+        <meta name="author" content="Evis Plaku">
+      
+      
+        <link rel="canonical" href="https://evisp.github.io/ml-handbook/t2-neural-nets/forward/">
+      
+      
+        <link rel="prev" href="../neuron/">
+      
+      
+        <link rel="next" href="../backprop/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Building a network - Holberton ML Handbook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Host+Grotesk:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Host Grotesk";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/brand.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#building-a-network" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Holberton ML Handbook" class="md-header__button md-logo" aria-label="Holberton ML Handbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Holberton ML Handbook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Building a network
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/evisp/ml-handbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    evisp/ml-handbook
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../roadmap/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Roadmap
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../01-tools/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tools
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../02-fundamentals/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Fundamentals
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../t1-maths-tools/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Data Analyst
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Machine Learning Engineer
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../projects/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../interview-prep/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Interview prep
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Holberton ML Handbook" class="md-nav__button md-logo" aria-label="Holberton ML Handbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Holberton ML Handbook
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/evisp/ml-handbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    evisp/ml-handbook
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../01-tools/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-tools/zero-day/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zero day
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-tools/git-and-github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git & GitHub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-tools/notebook-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jupyter notebook setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-tools/vscode-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VS Code setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-tools/python-warm-up/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python warm up
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../02-fundamentals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-fundamentals/what-is-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What AI is
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-fundamentals/what-is-ml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How machines learn
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-fundamentals/framing-ml-problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Framing a problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-fundamentals/working-with-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Working with data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-fundamentals/ethics-and-responsibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ethics and responsibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-fundamentals/how-training-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What training actually does
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Analyst
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data Analyst
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../t1-maths-tools/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maths and tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maths and tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t1-maths-tools/linear-algebra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linear Algebra
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t1-maths-tools/pandas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pandas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t1-maths-tools/plotting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plotting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t1-maths-tools/probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../t1-real-data/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real data
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Real data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t1-real-data/web-scraping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Scraping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t1-real-data/apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t1-real-data/data-preparation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Preparation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t1-real-data/data-preprocessing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Preprocessing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../t1-models/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classic models
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Classic models
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t1-models/classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t1-models/linear-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linear Models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t1-models/tree-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tree-Based Models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t1-models/bias-variance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bias, variance and tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t1-models/unsupervised-learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unsupervised Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t1-models/clustering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clustering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t1-models/dimensionality-reduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dimensionality Reduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Learning Engineer
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Machine Learning Engineer
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Neural networks
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_1" id="__nav_6_1_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Neural networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../neuron/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From classification to a neuron
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building a network
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building a network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#from-a-layer-to-a-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From a layer to a network
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-we-write-the-data-down" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How we write the data down
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#getting-the-shapes-right" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Getting the shapes right
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-loops-will-not-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why loops will not do
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#activations-for-the-hidden-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Activations for the hidden layers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-output-layer-depends-on-the-job" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The output layer depends on the job
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multiclass-and-one-hot-vectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiclass, and one-hot vectors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#softmax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Softmax
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#starting-weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Starting weights
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#forward-propagation-end-to-end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forward propagation, end to end
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#splitting-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Splitting the data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-to-take-from-this-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to take from this page
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backprop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How a network learns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../keras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deep learning with Keras
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regularization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regularization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hyperparameter tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../error-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    When a model will not learn
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../t2-vision/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computer vision
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_2" id="__nav_6_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Computer vision
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t2-vision/why-convolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Why images break dense networks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t2-vision/convolution-pooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Convolution and pooling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t2-vision/cnns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Convolutional networks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t2-vision/architectures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classic architectures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t2-vision/augmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data augmentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t2-vision/transfer-learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transfer learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../t2-applied/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Applications
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_3" id="__nav_6_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Applications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t2-applied/detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detection, boxes and metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t2-applied/yolo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object detection with YOLO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t2-applied/sequences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequences and recurrence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../t2-applied/time-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time series forecasting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/rock-paper-scissors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rock, paper, scissors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/one-page-finding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One page, one finding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/how-sure-are-you/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How sure are you?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/beat-the-baseline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beat the baseline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/what-is-in-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What is in here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/final-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../interview-prep/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview prep
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Interview prep
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interview-prep/classic-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classic models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#from-a-layer-to-a-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From a layer to a network
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-we-write-the-data-down" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How we write the data down
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#getting-the-shapes-right" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Getting the shapes right
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-loops-will-not-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why loops will not do
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#activations-for-the-hidden-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Activations for the hidden layers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-output-layer-depends-on-the-job" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The output layer depends on the job
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multiclass-and-one-hot-vectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiclass, and one-hot vectors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#softmax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Softmax
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#starting-weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Starting weights
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#forward-propagation-end-to-end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forward propagation, end to end
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#splitting-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Splitting the data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-to-take-from-this-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to take from this page
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Machine Learning Engineer
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Neural networks
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/evisp/ml-handbook/edit/main/docs/t2-neural-nets/forward.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="building-a-network">Building a network<a class="headerlink" href="#building-a-network" title="Link to this section">&para;</a></h1>
+<p><span class="badge">80 minutes</span>
+<span class="badge">Needs: From classification to a neuron</span></p>
+<p>The last page ended with a layer: several nodes looking at the same inputs,
+each holding its own weights. This page connects layers to each other, works
+out what shape every matrix has to be, and pushes a batch of data all the way
+from input to prediction.</p>
+<p>Nothing here learns anything yet. Every weight stays exactly where it started.
+Getting data cleanly through an untrained network is a real milestone on its
+own, and it is most of the code you need before training can begin.</p>
+<h2 id="from-a-layer-to-a-network">From a layer to a network<a class="headerlink" href="#from-a-layer-to-a-network" title="Link to this section">&para;</a></h2>
+<p>Feed the outputs of one layer into the inputs of the next and you have a
+network. The layer that receives your data is the <strong>input layer</strong>. The layer
+that produces the answer is the <strong>output layer</strong>. Everything in between is a
+<strong>hidden layer</strong>.</p>
+<p><svg viewBox="0 0 680 300" role="img" aria-labelledby="d1-title d1-desc" style="width:100%;height:auto;margin:1.4rem 0;font-family:var(--md-text-font-family, system-ui, sans-serif)">
+<title id="d1-title">A network with four inputs, five hidden units and three outputs</title>
+<desc id="d1-desc">Three columns of circles. Four input circles on the left, five hidden units in the middle, three output units on the right. Every circle in one column connects to every circle in the next, showing a fully connected network written as four, five, three.</desc>
+<line x1="121" y1="74" x2="323" y2="50" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="121" y1="74" x2="323" y2="98" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="121" y1="74" x2="323" y2="146" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="121" y1="74" x2="323" y2="194" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="121" y1="74" x2="323" y2="242" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="121" y1="122" x2="323" y2="50" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="121" y1="122" x2="323" y2="98" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="121" y1="122" x2="323" y2="146" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="121" y1="122" x2="323" y2="194" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="121" y1="122" x2="323" y2="242" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="121" y1="170" x2="323" y2="50" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="121" y1="170" x2="323" y2="98" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="121" y1="170" x2="323" y2="146" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="121" y1="170" x2="323" y2="194" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="121" y1="170" x2="323" y2="242" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="121" y1="218" x2="323" y2="50" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="121" y1="218" x2="323" y2="98" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="121" y1="218" x2="323" y2="146" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="121" y1="218" x2="323" y2="194" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="121" y1="218" x2="323" y2="242" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="357" y1="50" x2="559" y2="98" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="357" y1="50" x2="559" y2="146" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="357" y1="50" x2="559" y2="194" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="357" y1="98" x2="559" y2="98" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="357" y1="98" x2="559" y2="146" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="357" y1="98" x2="559" y2="194" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="357" y1="146" x2="559" y2="98" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="357" y1="146" x2="559" y2="146" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="357" y1="146" x2="559" y2="194" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="357" y1="194" x2="559" y2="98" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="357" y1="194" x2="559" y2="146" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="357" y1="194" x2="559" y2="194" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="357" y1="242" x2="559" y2="98" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="357" y1="242" x2="559" y2="146" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<line x1="357" y1="242" x2="559" y2="194" stroke="var(--h-steel)" stroke-width="0.9" opacity="0.5"/>
+<circle cx="104" cy="74" r="17" fill="var(--h-surface)" stroke="var(--h-surface-line)" stroke-width="1.5"/>
+<text x="104" y="74" dy="0.36em" text-anchor="middle" font-size="12" fill="var(--md-default-fg-color)">x₁</text>
+<circle cx="104" cy="122" r="17" fill="var(--h-surface)" stroke="var(--h-surface-line)" stroke-width="1.5"/>
+<text x="104" y="122" dy="0.36em" text-anchor="middle" font-size="12" fill="var(--md-default-fg-color)">x₂</text>
+<circle cx="104" cy="170" r="17" fill="var(--h-surface)" stroke="var(--h-surface-line)" stroke-width="1.5"/>
+<text x="104" y="170" dy="0.36em" text-anchor="middle" font-size="12" fill="var(--md-default-fg-color)">x₃</text>
+<circle cx="104" cy="218" r="17" fill="var(--h-surface)" stroke="var(--h-surface-line)" stroke-width="1.5"/>
+<text x="104" y="218" dy="0.36em" text-anchor="middle" font-size="12" fill="var(--md-default-fg-color)">x₄</text>
+<circle cx="340" cy="50" r="17" fill="var(--h-surface)" stroke="var(--h-cherry)" stroke-width="2"/>
+<circle cx="340" cy="98" r="17" fill="var(--h-surface)" stroke="var(--h-cherry)" stroke-width="2"/>
+<circle cx="340" cy="146" r="17" fill="var(--h-surface)" stroke="var(--h-cherry)" stroke-width="2"/>
+<circle cx="340" cy="194" r="17" fill="var(--h-surface)" stroke="var(--h-cherry)" stroke-width="2"/>
+<circle cx="340" cy="242" r="17" fill="var(--h-surface)" stroke="var(--h-cherry)" stroke-width="2"/>
+<circle cx="576" cy="98" r="17" fill="var(--h-surface)" stroke="var(--h-cherry)" stroke-width="2"/>
+<circle cx="576" cy="146" r="17" fill="var(--h-surface)" stroke="var(--h-cherry)" stroke-width="2"/>
+<circle cx="576" cy="194" r="17" fill="var(--h-surface)" stroke="var(--h-cherry)" stroke-width="2"/>
+<text x="104" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="var(--md-default-fg-color)">input</text>
+<text x="104" y="286" text-anchor="middle" font-size="12" fill="var(--h-space)">4 features</text>
+<text x="340" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="var(--md-default-fg-color)">hidden layer</text>
+<text x="340" y="286" text-anchor="middle" font-size="12" fill="var(--h-space)">5 units</text>
+<text x="576" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="var(--md-default-fg-color)">output</text>
+<text x="576" y="286" text-anchor="middle" font-size="12" fill="var(--h-space)">3 classes</text>
+<text x="340" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="var(--h-cherry)">a 4-5-3 network</text>
+</svg></p>
+<p>People describe a network by listing its sizes, so the one above is a 4-5-3
+network. Four features go in, three probabilities come out, and the five in the
+middle are a choice you made rather than something the data dictated.</p>
+<p>Notice that the input layer is not really a layer of nodes. It is just your
+data standing at the door. When somebody says a network has two layers, they
+usually mean two layers of weights, which is the hidden layer and the output
+layer in this picture. The counting is sloppy in the wild, so read it from the
+shape rather than the sentence.</p>
+<p>A network with one hidden layer is called <strong>shallow</strong>. A network with several
+is called <strong>deep</strong>, and that word is the whole reason this field is called deep
+learning. There is no official threshold where one becomes the other.</p>
+<h2 id="how-we-write-the-data-down">How we write the data down<a class="headerlink" href="#how-we-write-the-data-down" title="Link to this section">&para;</a></h2>
+<p>Before any shapes, one convention, because everything that follows depends on
+it and getting it backwards produces errors that are genuinely hard to read.</p>
+<p>In this block, <strong>each column of the data is one example, and each row is one
+feature</strong>. A batch of 6 examples with 4 features each is a matrix of shape
+<code>(4, 6)</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">This is the opposite of what you are used to</p>
+<p>In pandas, and in scikit-learn through all of trimester one, rows were
+examples and columns were features. Here it is flipped.</p>
+<p>The reason is that it keeps the algebra honest. Written this way, the
+equation for a layer is <span class="arithmatex">\(Z = WX + b\)</span>, which reads left to right in exactly
+the order the picture does. With examples as rows you have to write
+<span class="arithmatex">\(Z = XW^\top + b\)</span>, and that transpose will follow you through every
+derivative on the next page.</p>
+<p>Keras, which you meet on page four, uses the other convention again. That
+is normal. When you pick up any new deep learning code, find out which way
+it stores a batch before you write a line.</p>
+</div>
+<h2 id="getting-the-shapes-right">Getting the shapes right<a class="headerlink" href="#getting-the-shapes-right" title="Link to this section">&para;</a></h2>
+<p>This section is short and you will come back to it more than any other part of
+this page.</p>
+<p>A layer turns however many values arrive into however many values it has units
+for. So its weight matrix has one row per unit in this layer, and one column
+per unit in the previous layer.</p>
+<p>For the 4-5-3 network above:</p>
+<table>
+<thead>
+<tr>
+<th>Thing</th>
+<th>Shape</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>X</code></td>
+<td>(4, 6)</td>
+<td>4 features, 6 examples</td>
+</tr>
+<tr>
+<td><code>W1</code></td>
+<td>(5, 4)</td>
+<td>5 units in this layer, 4 inputs arriving</td>
+</tr>
+<tr>
+<td><code>b1</code></td>
+<td>(5, 1)</td>
+<td>one bias per unit</td>
+</tr>
+<tr>
+<td><code>Z1</code>, <code>A1</code></td>
+<td>(5, 6)</td>
+<td>5 units, still 6 examples</td>
+</tr>
+<tr>
+<td><code>W2</code></td>
+<td>(3, 5)</td>
+<td>3 units in this layer, 5 inputs arriving</td>
+</tr>
+<tr>
+<td><code>b2</code></td>
+<td>(3, 1)</td>
+<td>one bias per unit</td>
+</tr>
+<tr>
+<td><code>Z2</code>, <code>A2</code></td>
+<td>(3, 6)</td>
+<td>3 classes, still 6 examples</td>
+</tr>
+</tbody>
+</table>
+<p>The number of examples never changes as data moves through. Only the number of
+rows changes, because that is the number of units.</p>
+<p>When a matrix multiplication is wrong, it is almost always because the two
+inner numbers do not match.</p>
+<p><svg viewBox="0 0 680 230" role="img" aria-labelledby="d2-title d2-desc" style="width:100%;height:auto;margin:1.4rem 0;font-family:var(--md-text-font-family, system-ui, sans-serif)">
+<title id="d2-title">Why the inner dimensions must match</title>
+<desc id="d2-desc">Three labelled boxes showing W1 of shape five by four, multiplied by X of shape four by six, giving Z1 of shape five by six. The inner fours are highlighted and joined by an arc labelled these must match. The outer five and six are joined below and labelled these become the answer.</desc>
+<rect x="58" y="72" width="120" height="74" rx="8" fill="var(--h-surface)" stroke="var(--h-cherry)" stroke-width="2"/>
+<text x="118" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="var(--md-default-fg-color)">W1</text>
+<text x="100" y="128" text-anchor="middle" font-size="15" fill="var(--md-default-fg-color)">5</text>
+<text x="118" y="128" text-anchor="middle" font-size="15" fill="var(--h-space)">×</text>
+<text x="136" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="var(--h-cherry)">4</text>
+<text x="206" y="116" text-anchor="middle" font-size="18" fill="var(--h-space)">@</text>
+<rect x="234" y="72" width="120" height="74" rx="8" fill="var(--h-surface)" stroke="var(--h-cherry)" stroke-width="2"/>
+<text x="294" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="var(--md-default-fg-color)">X</text>
+<text x="276" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="var(--h-cherry)">4</text>
+<text x="294" y="128" text-anchor="middle" font-size="15" fill="var(--h-space)">×</text>
+<text x="312" y="128" text-anchor="middle" font-size="15" fill="var(--md-default-fg-color)">6</text>
+<text x="382" y="116" text-anchor="middle" font-size="18" fill="var(--h-space)">=</text>
+<rect x="410" y="72" width="120" height="74" rx="8" fill="var(--h-surface)" stroke="var(--h-surface-line)" stroke-width="1.5"/>
+<text x="470" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="var(--md-default-fg-color)">Z1</text>
+<text x="452" y="128" text-anchor="middle" font-size="15" fill="var(--md-default-fg-color)">5</text>
+<text x="470" y="128" text-anchor="middle" font-size="15" fill="var(--h-space)">×</text>
+<text x="488" y="128" text-anchor="middle" font-size="15" fill="var(--md-default-fg-color)">6</text>
+<path d="M 136 112 C 160 36, 252 36, 276 112" fill="none" stroke="var(--h-cherry)" stroke-width="1.6"/>
+<text x="206" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--h-cherry)">these must match</text>
+<path d="M 100 140 C 140 198, 412 198, 452 140" fill="none" stroke="var(--h-steel)" stroke-width="1.4" stroke-dasharray="4 3"/>
+<path d="M 312 140 C 360 182, 460 182, 488 140" fill="none" stroke="var(--h-steel)" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="276" y="214" text-anchor="middle" font-size="12" fill="var(--h-space)">the outer two become the answer</text>
+<text x="594" y="104" text-anchor="middle" font-size="12" fill="var(--h-space)">then add b1,</text>
+<text x="594" y="122" text-anchor="middle" font-size="12" fill="var(--h-space)">shape (5, 1),</text>
+<text x="594" y="140" text-anchor="middle" font-size="12" fill="var(--h-space)">to every column</text>
+</svg></p>
+<p>The bias is shape <code>(5, 1)</code> rather than <code>(5, 6)</code> because NumPy stretches it
+across all six columns for you. That is broadcasting, from trimester one, and
+it is doing real work here: one bias per unit, applied to every example.</p>
+<div class="admonition tip">
+<p class="admonition-title">The debugging habit worth forming now</p>
+<p>When a forward pass breaks, print the shape of everything before you read
+a single line of the error:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">&quot;X&quot;</span><span class="p">,</span> <span class="n">X</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;W1&quot;</span><span class="p">,</span> <span class="n">W1</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;b1&quot;</span><span class="p">,</span> <span class="n">b1</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;Z1&quot;</span><span class="p">,</span> <span class="n">Z1</span><span class="p">)]:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">value</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p>This finds the bug faster than staring at the traceback, nearly every time.</p>
+</div>
+<h2 id="why-loops-will-not-do">Why loops will not do<a class="headerlink" href="#why-loops-will-not-do" title="Link to this section">&para;</a></h2>
+<p>The obvious way to run a batch through a layer is to loop over the examples,
+and for each example loop over the units. It is also the slowest thing you will
+ever write.</p>
+<p>Here are three versions of the same calculation, on a layer with 100 inputs and
+50 units, run over 1000 examples:</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loops written in Python</td>
+<td>741 ms</td>
+</tr>
+<tr>
+<td>NumPy, one example at a time</td>
+<td>4.1 ms</td>
+</tr>
+<tr>
+<td>One matrix multiplication</td>
+<td>1.0 ms</td>
+</tr>
+</tbody>
+</table>
+<p>All three produce the same numbers. The last one is about 700 times faster than
+the first, and that gap grows with the size of the problem. On a real dataset
+it is the difference between a training run of minutes and one you abandon.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># the slow shape of the idea: one example at a time</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">Z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">n_units</span><span class="p">,</span> <span class="n">n_examples</span><span class="p">))</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_examples</span><span class="p">):</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">Z</span><span class="p">[:,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">W</span> <span class="o">@</span> <span class="n">X</span><span class="p">[:,</span> <span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">b</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="c1"># the same thing, all examples at once</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">Z</span> <span class="o">=</span> <span class="n">W</span> <span class="o">@</span> <span class="n">X</span> <span class="o">+</span> <span class="n">b</span>
+</span></code></pre></div>
+<p>This is what <strong>vectorization</strong> means: express the work as operations on whole
+arrays, and let NumPy run the loops in compiled code instead of in Python. The
+rule for the rest of this block is simple. If you have written a <code>for</code> loop
+over examples, there is a matrix operation that replaces it.</p>
+<h2 id="activations-for-the-hidden-layers">Activations for the hidden layers<a class="headerlink" href="#activations-for-the-hidden-layers" title="Link to this section">&para;</a></h2>
+<p>Each layer applies an activation function after the weighted sum. Without one,
+the whole network collapses: a stack of matrix multiplications is just another
+matrix multiplication, and your deep network would have exactly the power of a
+single layer. The activation is what makes depth worth anything.</p>
+<p>Sigmoid is available, but it is a poor choice inside a network, for the reason
+page one flagged. It goes flat at both ends, and a flat function has almost no
+slope to learn from. Two alternatives are used instead.</p>
+<p><svg viewBox="0 0 680 262" role="img" aria-labelledby="d3-title d3-desc" style="width:100%;height:auto;margin:1.4rem 0;font-family:var(--md-text-font-family, system-ui, sans-serif)">
+<title id="d3-title">Sigmoid, tanh and ReLU compared</title>
+<desc id="d3-desc">Three panels side by side. Sigmoid rises from zero to one and flattens at both ends. Tanh has the same S shape but runs from minus one to one and is centred on zero. ReLU is flat at zero for negative inputs and then rises as a straight line, with no flattening on the right.</desc>
+<rect x="24" y="52" width="176" height="166" rx="8" fill="var(--h-surface)" stroke="var(--h-surface-line)" stroke-width="1.5"/>
+<text x="112" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="var(--md-default-fg-color)">sigmoid</text>
+<line x1="38" y1="200" x2="186" y2="200" stroke="var(--h-steel)" stroke-width="1.2"/>
+<line x1="112" y1="64" x2="112" y2="208" stroke="var(--h-steel)" stroke-width="1.2"/>
+<polyline points="38.0,199.1 45.4,198.6 52.8,197.7 60.2,196.2 67.6,193.8 75.0,190.1 82.4,184.5 89.8,176.3 97.2,165.0 104.6,150.9 112.0,135.0 119.4,119.1 126.8,105.0 134.2,93.7 141.6,85.5 149.0,79.9 156.4,76.2 163.8,73.8 171.2,72.3 178.6,71.4 186.0,70.9" fill="none" stroke="var(--h-cherry)" stroke-width="2.4"/>
+<text x="112" y="238" text-anchor="middle" font-size="12" fill="var(--h-space)">0 to 1, flat both ends</text>
+<rect x="252" y="52" width="176" height="166" rx="8" fill="var(--h-surface)" stroke="var(--h-surface-line)" stroke-width="1.5"/>
+<text x="340" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="var(--md-default-fg-color)">tanh</text>
+<line x1="266" y1="135" x2="414" y2="135" stroke="var(--h-steel)" stroke-width="1.2"/>
+<line x1="340" y1="64" x2="340" y2="208" stroke="var(--h-steel)" stroke-width="1.2"/>
+<polyline points="266.0,199.7 273.4,199.4 280.8,198.9 288.2,198.1 295.6,196.5 303.0,193.8 310.4,189.2 317.8,181.6 325.2,169.9 332.6,153.9 340.0,135.0 347.4,116.1 354.8,100.1 362.2,88.4 369.6,80.8 377.0,76.2 384.4,73.5 391.8,71.9 399.2,71.1 406.6,70.6 414.0,70.3" fill="none" stroke="var(--h-cherry)" stroke-width="2.4"/>
+<text x="340" y="238" text-anchor="middle" font-size="12" fill="var(--h-space)">-1 to 1, centred on zero</text>
+<rect x="480" y="52" width="176" height="166" rx="8" fill="var(--h-surface)" stroke="var(--h-surface-line)" stroke-width="1.5"/>
+<text x="568" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="var(--md-default-fg-color)">ReLU</text>
+<line x1="494" y1="200" x2="642" y2="200" stroke="var(--h-steel)" stroke-width="1.2"/>
+<line x1="568" y1="64" x2="568" y2="208" stroke="var(--h-steel)" stroke-width="1.2"/>
+<polyline points="494.0,200.0 568.0,200.0 642.0,70.0" fill="none" stroke="var(--h-cherry)" stroke-width="2.4"/>
+<text x="568" y="238" text-anchor="middle" font-size="12" fill="var(--h-space)">zero, then a straight line</text>
+</svg></p>
+<p><strong>Tanh</strong> is the same S shape as sigmoid, stretched to run from -1 to 1 and
+centred on zero. Being centred helps: the values coming out of a layer average
+around zero rather than around 0.5, and the next layer has an easier time with
+them. It still goes flat at the ends, so it has not solved the real problem.</p>
+<p><strong>ReLU</strong> solves it by being blunt. If the input is negative, output zero. If it
+is positive, output it unchanged. That is the whole function:</p>
+<div class="arithmatex">\[\text{ReLU}(z) = \max(0, z)\]</div>
+<p>It never flattens on the positive side, so the slope there is always exactly 1
+and learning never stalls for that reason. It is also trivially cheap to
+compute, which matters when you run it billions of times.</p>
+<p>ReLU has one honest flaw. A unit whose input is negative outputs zero and has
+zero slope, so it receives no correction and can stay stuck at zero forever.
+This is called a dead unit. In practice it affects some fraction of units and
+networks tolerate it, partly because the surviving units compensate. Variants
+such as leaky ReLU exist to address it and you will meet them later.</p>
+<div class="admonition tip">
+<p class="admonition-title">What to actually use</p>
+<p>Use ReLU in hidden layers unless you have a specific reason not to. Reach
+for tanh when you want outputs centred on zero, which comes up again in
+recurrent networks. Keep sigmoid for an output layer that needs a single
+probability, not for the middle of a network.</p>
+</div>
+<h2 id="the-output-layer-depends-on-the-job">The output layer depends on the job<a class="headerlink" href="#the-output-layer-depends-on-the-job" title="Link to this section">&para;</a></h2>
+<p>Hidden layers are where you have freedom. The output layer is not a free
+choice: it is determined by the question you are answering.</p>
+<table>
+<thead>
+<tr>
+<th>The job</th>
+<th>Output units</th>
+<th>Activation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yes or no</td>
+<td>1</td>
+<td>sigmoid</td>
+</tr>
+<tr>
+<td>One of k classes</td>
+<td>k</td>
+<td>softmax</td>
+</tr>
+<tr>
+<td>Predict a number</td>
+<td>1</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>The third row surprises people. If you are predicting a price, there is no
+squashing step at all. You want the raw sum, because a price is not a
+probability and not confined between 0 and 1.</p>
+<h2 id="multiclass-and-one-hot-vectors">Multiclass, and one-hot vectors<a class="headerlink" href="#multiclass-and-one-hot-vectors" title="Link to this section">&para;</a></h2>
+<p><strong>Multiclass classification</strong> is choosing one label out of several, rather than
+answering yes or no. Handwritten digits, with ten classes, is the standard
+example.</p>
+<p>The labels usually arrive as integers: 0, 1, 2 and so on. Feeding those
+integers to the network directly is a mistake, because the numbers carry an
+order and a spacing that the classes do not have. Class 8 is not twice class 4,
+and class 2 is not between class 1 and class 3. The arithmetic would be
+meaningless and the model would try to use it anyway.</p>
+<p>A <strong>one-hot vector</strong> removes the problem. Each label becomes a vector that is
+all zeros except for a single 1 in the position of the correct class. No class
+is nearer to any other.</p>
+<p><svg viewBox="0 0 680 212" role="img" aria-labelledby="d4-title d4-desc" style="width:100%;height:auto;margin:1.4rem 0;font-family:var(--md-text-font-family, system-ui, sans-serif)">
+<title id="d4-title">One-hot encoding and decoding</title>
+<desc id="d4-desc">On the left, the label 2 becomes a column of three numbers: zero, zero, one. An arrow labelled encode points right. Below, a reverse arrow labelled decode shows that taking the position of the largest value recovers the original label.</desc>
+<text x="24" y="34" font-size="12" font-weight="700" fill="var(--h-space)">THE LABEL</text>
+<rect x="34" y="88" width="56" height="56" rx="8" fill="var(--h-surface)" stroke="var(--h-cherry)" stroke-width="2"/>
+<text x="62" y="116" dy="0.36em" text-anchor="middle" font-size="22" font-weight="700" fill="var(--md-default-fg-color)">2</text>
+<line x1="106" y1="100" x2="168" y2="100" stroke="var(--h-steel)" stroke-width="1.8"/>
+<polygon points="176,100 164,94 164,106" fill="var(--h-steel)"/>
+<text x="140" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="var(--h-cherry)">encode</text>
+<line x1="176" y1="136" x2="114" y2="136" stroke="var(--h-steel)" stroke-width="1.8"/>
+<polygon points="106,136 118,130 118,142" fill="var(--h-steel)"/>
+<text x="140" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="var(--h-cherry)">decode</text>
+<text x="196" y="34" font-size="12" font-weight="700" fill="var(--h-space)">AS A ONE-HOT VECTOR</text>
+<rect x="196" y="56" width="52" height="36" rx="6" fill="var(--h-surface)" stroke="var(--h-surface-line)" stroke-width="1.5"/>
+<text x="222" y="74" dy="0.36em" text-anchor="middle" font-size="15" fill="var(--h-space)">0</text>
+<text x="268" y="74" dy="0.36em" font-size="12" fill="var(--h-space)">class 0</text>
+<rect x="196" y="98" width="52" height="36" rx="6" fill="var(--h-surface)" stroke="var(--h-surface-line)" stroke-width="1.5"/>
+<text x="222" y="116" dy="0.36em" text-anchor="middle" font-size="15" fill="var(--h-space)">0</text>
+<text x="268" y="116" dy="0.36em" font-size="12" fill="var(--h-space)">class 1</text>
+<rect x="196" y="140" width="52" height="36" rx="6" fill="var(--h-surface)" stroke="var(--h-cherry)" stroke-width="2.4"/>
+<text x="222" y="158" dy="0.36em" text-anchor="middle" font-size="15" font-weight="700" fill="var(--h-cherry)">1</text>
+<text x="268" y="158" dy="0.36em" font-size="12" font-weight="700" fill="var(--h-cherry)">class 2</text>
+<line x1="392" y1="20" x2="392" y2="196" stroke="var(--h-surface-line)" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="424" y="34" font-size="12" font-weight="700" fill="var(--h-space)">WHAT THE NETWORK PRODUCES</text>
+<rect x="424" y="56" width="74" height="36" rx="6" fill="var(--h-surface)" stroke="var(--h-surface-line)" stroke-width="1.5"/>
+<text x="461" y="74" dy="0.36em" text-anchor="middle" font-size="14" fill="var(--h-space)">0.0986</text>
+<rect x="424" y="98" width="74" height="36" rx="6" fill="var(--h-surface)" stroke="var(--h-surface-line)" stroke-width="1.5"/>
+<text x="461" y="116" dy="0.36em" text-anchor="middle" font-size="14" fill="var(--h-space)">0.2424</text>
+<rect x="424" y="140" width="74" height="36" rx="6" fill="var(--h-surface)" stroke="var(--h-cherry)" stroke-width="2.4"/>
+<text x="461" y="158" dy="0.36em" text-anchor="middle" font-size="14" font-weight="700" fill="var(--h-cherry)">0.6590</text>
+<text x="524" y="116" dy="0.36em" font-size="12" fill="var(--h-space)">adds up to 1,</text>
+<text x="524" y="134" dy="0.36em" font-size="12" fill="var(--h-space)">largest wins</text>
+<text x="524" y="164" dy="0.36em" font-size="12" font-weight="700" fill="var(--h-cherry)">predicts class 2</text>
+</svg></p>
+<p>Encoding and decoding are both one line:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">one_hot</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">):</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Labels as integers, shape (m,), to one-hot columns, shape (n_classes, m).&quot;&quot;&quot;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">Y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_classes</span><span class="p">,</span> <span class="n">y</span><span class="o">.</span><span class="n">size</span><span class="p">))</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">Y</span><span class="p">[</span><span class="n">y</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">size</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="k">return</span> <span class="n">Y</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">Y</span> <span class="o">=</span> <span class="n">one_hot</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">Y</span><span class="p">)</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="c1"># [[0. 1. 0. 0.]</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="c1">#  [0. 0. 1. 1.]</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="c1">#  [1. 0. 0. 0.]]</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>   <span class="c1"># [2 0 1 1]  back to the original labels</span>
+</span></code></pre></div>
+<p>Decoding is just <code>argmax</code>: the row with the largest value is the chosen class.
+You will use the same line to read a prediction, because the network's output
+has the same shape as the one-hot answer.</p>
+<h2 id="softmax">Softmax<a class="headerlink" href="#softmax" title="Link to this section">&para;</a></h2>
+<p>For a multiclass output you need k numbers that behave like probabilities: all
+positive, and adding up to 1. <strong>Softmax</strong> does that. It exponentiates every
+score, which makes them positive, then divides by the total, which makes them
+sum to one.</p>
+<div class="arithmatex">\[\text{softmax}(z)_i = \frac{e^{z_i}}{\sum_j e^{z_j}}\]</div>
+<p>With three raw scores of 2.0, 1.0 and 0.1:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">softmax</span><span class="p">(</span><span class="n">Z</span><span class="p">):</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="n">Z</span> <span class="o">=</span> <span class="n">Z</span> <span class="o">-</span> <span class="n">Z</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># for stability, see below</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">E</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">Z</span><span class="p">)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="k">return</span> <span class="n">E</span> <span class="o">/</span> <span class="n">E</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">]])</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">softmax</span><span class="p">(</span><span class="n">z</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span>    <span class="c1"># [0.659  0.2424 0.0986]</span>
+</span></code></pre></div>
+<p>The largest score took 66 percent of the mass, not 100 percent. Softmax
+preserves the ordering but keeps the answer soft, which is what the name says
+and what makes it trainable.</p>
+<p>Softmax with two classes is sigmoid. They are the same function, so nothing
+contradicts page one.</p>
+<div class="admonition warning">
+<p class="admonition-title">Always subtract the maximum first</p>
+<p><code>np.exp(1000)</code> overflows to infinity, and then everything downstream
+becomes <code>nan</code>. Subtracting the largest score from all of them before
+exponentiating leaves the result mathematically identical, because the
+constant cancels between the top and the bottom, and it keeps every
+exponent at zero or below. Every real implementation does this. Skip it and
+your network will produce <code>nan</code> on some batch, eventually, with no obvious
+cause.</p>
+</div>
+<h2 id="starting-weights">Starting weights<a class="headerlink" href="#starting-weights" title="Link to this section">&para;</a></h2>
+<p>Before anything can run, the weights need values. Two rules for now.</p>
+<p>Do not set them all to zero. If every unit in a layer starts identical, every
+unit receives an identical correction, and they stay identical forever. Five
+units all computing the same thing is an expensive way to have one unit. The
+full argument needs backpropagation, so page three makes it properly.</p>
+<p>Do use small random numbers. Large starting weights push the weighted sums far
+from zero, which is exactly where sigmoid and tanh go flat.</p>
+<p>Biases can start at zero. They are not affected by the symmetry problem,
+because the weights have already broken it.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="n">n_x</span><span class="p">,</span> <span class="n">n_h</span><span class="p">,</span> <span class="n">n_y</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="k">return</span> <span class="p">{</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        <span class="s2">&quot;W1&quot;</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="p">(</span><span class="n">n_h</span><span class="p">,</span> <span class="n">n_x</span><span class="p">)),</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        <span class="s2">&quot;b1&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_h</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="s2">&quot;W2&quot;</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="p">(</span><span class="n">n_y</span><span class="p">,</span> <span class="n">n_h</span><span class="p">)),</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        <span class="s2">&quot;b2&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_y</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="p">}</span>
+</span></code></pre></div>
+<p>There are better schemes than "small random numbers", and they matter more as
+networks get deeper. The optimization page comes back to this.</p>
+<h2 id="forward-propagation-end-to-end">Forward propagation, end to end<a class="headerlink" href="#forward-propagation-end-to-end" title="Link to this section">&para;</a></h2>
+<p><strong>Forward propagation</strong> is the whole trip: data in at the left, prediction out
+at the right, one layer at a time.</p>
+<p><svg viewBox="0 0 680 196" role="img" aria-labelledby="d5-title d5-desc" style="width:100%;height:auto;margin:1.4rem 0;font-family:var(--md-text-font-family, system-ui, sans-serif)">
+<title id="d5-title">One forward pass through a 4-5-3 network</title>
+<desc id="d5-desc">A left to right chain of five boxes: X of shape four by six, then Z1 of shape five by six after multiplying by W1 and adding b1, then A1 of the same shape after tanh, then Z2 of shape three by six after multiplying by W2 and adding b2, then A2 of shape three by six after softmax.</desc>
+<rect x="18" y="68" width="92" height="56" rx="8" fill="var(--h-surface)" stroke="var(--h-surface-line)" stroke-width="1.5"/>
+<text x="64" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="var(--md-default-fg-color)">X</text>
+<text x="64" y="110" text-anchor="middle" font-size="12" fill="var(--h-space)">(4, 6)</text>
+<line x1="112" y1="96" x2="150" y2="96" stroke="var(--h-steel)" stroke-width="1.6"/>
+<polygon points="158,96 146,90 146,102" fill="var(--h-steel)"/>
+<text x="135" y="74" text-anchor="middle" font-size="11" fill="var(--h-cherry)">W1 @ X</text>
+<text x="135" y="60" text-anchor="middle" font-size="11" fill="var(--h-cherry)">+ b1</text>
+<rect x="160" y="68" width="92" height="56" rx="8" fill="var(--h-surface)" stroke="var(--h-surface-line)" stroke-width="1.5"/>
+<text x="206" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="var(--md-default-fg-color)">Z1</text>
+<text x="206" y="110" text-anchor="middle" font-size="12" fill="var(--h-space)">(5, 6)</text>
+<line x1="254" y1="96" x2="292" y2="96" stroke="var(--h-steel)" stroke-width="1.6"/>
+<polygon points="300,96 288,90 288,102" fill="var(--h-steel)"/>
+<text x="277" y="74" text-anchor="middle" font-size="11" fill="var(--h-cherry)">tanh</text>
+<rect x="302" y="68" width="92" height="56" rx="8" fill="var(--h-surface)" stroke="var(--h-cherry)" stroke-width="2"/>
+<text x="348" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="var(--md-default-fg-color)">A1</text>
+<text x="348" y="110" text-anchor="middle" font-size="12" fill="var(--h-space)">(5, 6)</text>
+<line x1="396" y1="96" x2="434" y2="96" stroke="var(--h-steel)" stroke-width="1.6"/>
+<polygon points="442,96 430,90 430,102" fill="var(--h-steel)"/>
+<text x="419" y="74" text-anchor="middle" font-size="11" fill="var(--h-cherry)">W2 @ A1</text>
+<text x="419" y="60" text-anchor="middle" font-size="11" fill="var(--h-cherry)">+ b2</text>
+<rect x="444" y="68" width="92" height="56" rx="8" fill="var(--h-surface)" stroke="var(--h-surface-line)" stroke-width="1.5"/>
+<text x="490" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="var(--md-default-fg-color)">Z2</text>
+<text x="490" y="110" text-anchor="middle" font-size="12" fill="var(--h-space)">(3, 6)</text>
+<line x1="538" y1="96" x2="568" y2="96" stroke="var(--h-steel)" stroke-width="1.6"/>
+<polygon points="576,96 564,90 564,102" fill="var(--h-steel)"/>
+<text x="557" y="74" text-anchor="middle" font-size="11" fill="var(--h-cherry)">softmax</text>
+<rect x="578" y="68" width="84" height="56" rx="8" fill="var(--h-surface)" stroke="var(--h-cherry)" stroke-width="2"/>
+<text x="620" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="var(--md-default-fg-color)">A2</text>
+<text x="620" y="110" text-anchor="middle" font-size="12" fill="var(--h-space)">(3, 6)</text>
+<text x="64" y="152" text-anchor="middle" font-size="12" fill="var(--h-space)">the data</text>
+<text x="348" y="152" text-anchor="middle" font-size="12" fill="var(--h-space)">hidden activations</text>
+<text x="620" y="152" text-anchor="middle" font-size="12" fill="var(--h-space)">predictions</text>
+<text x="340" y="182" text-anchor="middle" font-size="12" fill="var(--h-space)">six examples go in, six predictions come out, and the column count never changes</text>
+</svg></p>
+<p>Written out, that is the entire network:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="n">Z1</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;W1&quot;</span><span class="p">]</span> <span class="o">@</span> <span class="n">X</span> <span class="o">+</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;b1&quot;</span><span class="p">]</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">A1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="n">Z1</span><span class="p">)</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">Z2</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;W2&quot;</span><span class="p">]</span> <span class="o">@</span> <span class="n">A1</span> <span class="o">+</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;b2&quot;</span><span class="p">]</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="n">A2</span> <span class="o">=</span> <span class="n">softmax</span><span class="p">(</span><span class="n">Z2</span><span class="p">)</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="k">return</span> <span class="n">A2</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="n">X</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>        <span class="c1"># 4 features, 6 examples</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="n">p</span> <span class="o">=</span> <span class="n">initialize</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="n">A2</span> <span class="o">=</span> <span class="n">forward</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">A2</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>                     <span class="c1"># (3, 6)</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">A2</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="mi">6</span><span class="p">))</span>  <span class="c1"># [1. 1. 1. 1. 1. 1.]</span>
+</span></code></pre></div>
+<p>Eight lines. Every prediction is close to one third, because the weights are
+small random numbers and the network knows nothing. That is correct behaviour
+for an untrained network, and it is a useful sanity check: if an untrained
+network on k classes does not sit near 1/k, something is wrong before training
+has even started.</p>
+<h2 id="splitting-the-data">Splitting the data<a class="headerlink" href="#splitting-the-data" title="Link to this section">&para;</a></h2>
+<p>Nothing about splitting changes here, so this is a reminder rather than new
+material. Divide the data into training, validation and test sets before you do
+anything else. Train on the first, make every decision with the second, and
+touch the third once, at the end.</p>
+<p>Deep learning raises the stakes rather than changing the rules. These models
+have enough capacity to memorise a training set completely, so a training score
+tells you even less than it did in trimester one.</p>
+<h2 id="what-to-take-from-this-page">What to take from this page<a class="headerlink" href="#what-to-take-from-this-page" title="Link to this section">&para;</a></h2>
+<p>A layer's weight matrix is shaped (units in this layer, units arriving). The
+number of examples travels through unchanged, which makes it the easiest thing
+to check when something breaks.</p>
+<p>Vectorize everything. A <code>for</code> loop over examples has a matrix operation that
+replaces it, and the difference is a factor of hundreds.</p>
+<p>ReLU in the hidden layers, and an output layer chosen by the job rather than by
+preference. Softmax for one of k, with the maximum subtracted first.</p>
+<p>And forward propagation is only half the story. The network above produces
+predictions, but it has no idea whether they are any good, and no way to
+improve. That is the next page.</p>
+<div class="grid cards">
+<ul>
+<li>
+<p><strong>Next</strong></p>
+<hr />
+<p>Measuring how wrong the network is, and the algorithm that fixes it.</p>
+<p><a href="../backprop/">How a network learns</a></p>
+</li>
+<li>
+<p><strong>Back one step</strong></p>
+<hr />
+<p>If the layer idea felt rushed, it is built up from a single unit here.</p>
+<p><a href="../neuron/">From classification to a neuron</a></p>
+</li>
+<li>
+<p><strong>Worth re-reading</strong></p>
+<hr />
+<p>Broadcasting and matrix shapes, from trimester one.</p>
+<p><a href="../../t1-maths-tools/linear-algebra/">Linear algebra</a></p>
+</li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../neuron/" class="md-footer__link md-footer__link--prev" aria-label="Previous: From classification to a neuron">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                From classification to a neuron
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../backprop/" class="md-footer__link md-footer__link--next" aria-label="Next: How a network learns">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                How a network learns
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Holberton School Albania
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/evisp" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.linkedin.com/school/holbertonschool/" target="_blank" rel="noopener" title="Holberton School" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.path", "navigation.top", "navigation.tracking", "navigation.footer", "toc.follow", "search.highlight", "search.share", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

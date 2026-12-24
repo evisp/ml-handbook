@@ -669,3 +669,719 @@
          Mean squared error is a summation: it adds the squared error
          across all $n$ data points.
    ========================================================================== */
+/* ==========================================================================
+   Appended to brand.css. Two additions:
+
+     1. A two-column hero, so the panel carries the journey instead of
+        half a box of empty Midnight.
+     2. The `.jrn` journey component, with one status language used on the
+        homepage and the roadmap: done is quiet, now is Cherry, later is an
+        outline. Cherry appears once per view, which is what makes it read.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   .jrn — the journey. Three stages, one status each.
+   -------------------------------------------------------------------------- */
+
+.md-typeset .jrn {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.md-typeset .jrn__step {
+  display: flex;
+  gap: 0.95rem;
+  position: relative;
+  padding-bottom: 1.45rem;
+  max-width: none;
+}
+
+.md-typeset .jrn__step:last-child {
+  padding-bottom: 0;
+}
+
+/* the connector between dots */
+.md-typeset .jrn__step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 0.92rem;
+  top: 2.05rem;
+  bottom: 0.3rem;
+  width: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.md-typeset .jrn__dot {
+  flex: 0 0 auto;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 100px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.md-typeset .jrn__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  padding-top: 0.14rem;
+  min-width: 0;
+}
+
+.md-typeset .jrn__role {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  line-height: 1.25;
+}
+
+.md-typeset .jrn__when {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.md-typeset .jrn__what {
+  font-size: 0.68rem;
+  line-height: 1.5;
+  margin-top: 0.25rem;
+}
+
+.md-typeset .jrn__now {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 0.4rem;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--h-ice);
+  background: var(--h-cherry);
+  border-radius: 100px;
+  padding: 0.18rem 0.5rem;
+}
+
+/* ---- status: on a light page (the roadmap) ------------------------------- */
+
+.md-typeset .jrn--page .jrn__step:not(:last-child)::before {
+  background: var(--h-surface-line);
+}
+
+.md-typeset .jrn--page .jrn__step--done .jrn__dot {
+  background: var(--h-surface);
+  color: var(--md-default-fg-color--light);
+  box-shadow: inset 0 0 0 1.5px var(--h-surface-line);
+}
+.md-typeset .jrn--page .jrn__step--done .jrn__role { color: var(--md-default-fg-color--light); }
+
+.md-typeset .jrn--page .jrn__step--now .jrn__dot {
+  background: var(--h-cherry);
+  color: var(--h-ice);
+  box-shadow: 0 0 0 5px var(--h-cherry-wash);
+}
+.md-typeset .jrn--page .jrn__step--now .jrn__role { color: var(--md-default-fg-color); }
+
+.md-typeset .jrn--page .jrn__step--next .jrn__dot {
+  background: transparent;
+  color: var(--md-default-fg-color--lighter);
+  box-shadow: inset 0 0 0 1.5px var(--h-surface-line);
+}
+.md-typeset .jrn--page .jrn__step--next .jrn__role { color: var(--md-default-fg-color--lighter); }
+
+.md-typeset .jrn--page .jrn__when { color: var(--md-default-fg-color--lighter); }
+.md-typeset .jrn--page .jrn__what { color: var(--md-default-fg-color--light); }
+
+/* --------------------------------------------------------------------------
+   Admonitions, mapped onto the brand palette.
+   Material ships teal, pastel green and mauve, which read as foreign next to
+   Cherry and Midnight. Same meanings, brand tones.
+   -------------------------------------------------------------------------- */
+
+.md-typeset .admonition.tip,
+.md-typeset details.tip { border-color: var(--h-cyan); }
+.md-typeset .tip > .admonition-title,
+.md-typeset .tip > summary { background: rgba(46, 82, 255, 0.07); }
+.md-typeset .tip > .admonition-title::before,
+.md-typeset .tip > summary::before { background-color: var(--h-cyan); }
+
+.md-typeset .admonition.question,
+.md-typeset details.question { border-color: var(--h-cyan); }
+.md-typeset .question > .admonition-title,
+.md-typeset .question > summary { background: rgba(46, 82, 255, 0.07); }
+.md-typeset .question > .admonition-title::before,
+.md-typeset .question > summary::before { background-color: var(--h-cyan); }
+
+.md-typeset .admonition.success,
+.md-typeset details.success { border-color: var(--h-green); }
+.md-typeset .success > .admonition-title,
+.md-typeset .success > summary { background: rgba(2, 203, 59, 0.10); }
+.md-typeset .success > .admonition-title::before,
+.md-typeset .success > summary::before { background-color: var(--h-green); }
+
+.md-typeset .admonition.warning,
+.md-typeset details.warning { border-color: var(--h-orange); }
+.md-typeset .warning > .admonition-title,
+.md-typeset .warning > summary { background: rgba(255, 96, 9, 0.09); }
+.md-typeset .warning > .admonition-title::before,
+.md-typeset .warning > summary::before { background-color: var(--h-orange); }
+
+.md-typeset .admonition.danger,
+.md-typeset details.danger { border-color: var(--h-cherry-deep); }
+.md-typeset .danger > .admonition-title,
+.md-typeset .danger > summary { background: var(--h-cherry-wash); }
+.md-typeset .danger > .admonition-title::before,
+.md-typeset .danger > summary::before { background-color: var(--h-cherry-deep); }
+
+.md-typeset .admonition.note,
+.md-typeset details.note { border-color: var(--h-space); }
+.md-typeset .note > .admonition-title,
+.md-typeset .note > summary { background: var(--h-surface); }
+.md-typeset .note > .admonition-title::before,
+.md-typeset .note > summary::before { background-color: var(--h-graphite); }
+
+[data-md-color-scheme="slate"] .md-typeset .tip > .admonition-title,
+[data-md-color-scheme="slate"] .md-typeset .question > .admonition-title { background: rgba(46, 82, 255, 0.16); }
+[data-md-color-scheme="slate"] .md-typeset .success > .admonition-title { background: rgba(2, 203, 59, 0.14); }
+[data-md-color-scheme="slate"] .md-typeset .warning > .admonition-title { background: rgba(255, 96, 9, 0.14); }
+[data-md-color-scheme="slate"] .md-typeset .note > .admonition-title { background: rgba(255, 255, 255, 0.06); }
+
+
+
+/* --------------------------------------------------------------------------
+   Full-width pages: brand.css caps every paragraph at 78ch, which keeps prose
+   readable but also truncates the coloured bar behind an admonition title,
+   because that title is a paragraph. Exempt it.
+   -------------------------------------------------------------------------- */
+
+.md-typeset .admonition-title,
+.md-typeset summary {
+  max-width: none;
+}
+
+/* Two buttons stacked on a phone should not step sideways. */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .opener .h-button--ghost {
+    margin-left: 0;
+    margin-top: 0.6rem;
+  }
+}
+
+/* ==========================================================================
+   Homepage, light
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   .opener — the page opener. Type and white space carry it, so Midnight can
+   stay where the guidelines put it: the header and the footer, framing the
+   content rather than filling it.
+   -------------------------------------------------------------------------- */
+
+.md-typeset .opener {
+  padding: 2.4rem 0 2.6rem;
+}
+
+.md-typeset .opener__kicker {
+  display: block;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: var(--h-cherry);
+  margin-bottom: 1rem;
+}
+
+.md-typeset .opener h1 {
+  font-size: 3.05rem;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.038em;
+  max-width: 17ch;
+  margin: 0;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .opener h1 .headerlink {
+  display: none;
+}
+
+.md-typeset .opener .h-rule {
+  width: 3rem;
+  height: 4px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--h-cherry);
+  margin: 1.5rem 0 1.4rem;
+}
+
+.md-typeset .opener p {
+  font-size: 0.92rem;
+  line-height: 1.62;
+  max-width: 54ch;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .opener p:last-child {
+  margin-top: 1.9rem;
+}
+
+/* The ghost button was built for a dark panel. On white it needs a real edge. */
+.md-typeset .opener .h-button--ghost {
+  color: var(--md-default-fg-color);
+  box-shadow: inset 0 0 0 1px var(--h-smoke);
+  margin-left: 0.5rem;
+}
+
+.md-typeset .opener .h-button--ghost:hover,
+.md-typeset .opener .h-button--ghost:focus-visible {
+  background: var(--h-surface);
+  color: var(--md-default-fg-color);
+  box-shadow: inset 0 0 0 1px var(--h-steel);
+}
+
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .opener h1 { font-size: 2.1rem; max-width: none; }
+  .md-typeset .opener p  { max-width: none; }
+}
+
+/* --------------------------------------------------------------------------
+   .track — the nine-month rail
+   -------------------------------------------------------------------------- */
+
+.md-typeset .track-scroll {
+  max-width: none;
+  margin: 0.4rem 0 3.4rem;
+}
+
+.md-typeset .track {
+  display: block;
+}
+
+/* The rail is a horizontal object. Below roughly a tablet it stops being
+   readable, so it scrolls rather than shrinking into illegibility. */
+@media screen and (max-width: 59.9375em) {
+  .md-typeset .track {
+    min-width: 760px;
+  }
+  .md-typeset .track-scroll {
+    overflow-x: auto;
+    margin: 0 -0.8rem 2.6rem;
+    padding: 0 0.8rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Habit cards — four short prompts, no body paragraphs
+   -------------------------------------------------------------------------- */
+
+/* Material puts `display: grid` on .grid itself and gives the inner <ul>
+   `display: contents`, so the column rule belongs on the div, not the list. */
+@media screen and (min-width: 70em) {
+  .md-typeset .grid.cards.habits {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.md-typeset .grid.cards.habits > ul > li {
+  padding: 1rem 1.1rem 1.05rem;
+}
+
+.md-typeset .grid.cards.habits > ul > li > p:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.82rem;
+}
+
+.md-typeset .habit__icon {
+  color: var(--h-cherry);
+  flex: 0 0 auto;
+}
+
+.md-typeset .habit__icon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.md-typeset .grid.cards.habits > ul > li > p:last-child {
+  font-size: 0.74rem;
+  line-height: 1.55;
+  color: var(--md-default-fg-color--light);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   A one-line aside, where a tinted admonition box would be too heavy
+   -------------------------------------------------------------------------- */
+
+.md-typeset .note-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin: 2.4rem 0 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--h-cherry);
+  border-radius: 0 var(--h-radius) var(--h-radius) 0;
+  background: var(--h-surface);
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: var(--md-default-fg-color--light);
+  max-width: none;
+}
+
+.md-typeset .note-line strong {
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .note-line__icon {
+  color: var(--h-cherry);
+  flex: 0 0 auto;
+}
+
+.md-typeset .note-line__icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.md-typeset .colophon {
+  margin-top: 2.6rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--h-surface-line);
+  font-size: 0.72rem;
+  color: var(--md-default-fg-color--lighter);
+  max-width: none;
+}
+
+/* Cherry text sits at borderline contrast on the dark scheme; brand.css already
+   lifts links to #ff5570 there, so the track's one red label follows suit. */
+[data-md-color-scheme="slate"] .md-typeset .track .trk-now {
+  fill: #ff5570;
+}
+
+/* --------------------------------------------------------------------------
+   Opener, two columns. The figure is a neural network drawn in the same
+   vocabulary as the track below it: dots, thin connections, one Cherry route.
+   -------------------------------------------------------------------------- */
+
+.md-typeset .opener {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  gap: 3.2rem;
+  align-items: center;
+}
+
+.md-typeset .opener__text > :first-child { margin-top: 0; }
+
+.md-typeset .opener__figure {
+  justify-self: end;
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Below a tablet the graphic is decoration competing for height. Drop it. */
+@media screen and (max-width: 59.9375em) {
+  .md-typeset .opener { grid-template-columns: 1fr; gap: 0; }
+  .md-typeset .opener__figure { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   .band — a full-bleed tint behind a section.
+   White cards on a white page rely entirely on a one-pixel border to exist.
+   On a tinted band they read as cards, which is what the border was for.
+   -------------------------------------------------------------------------- */
+
+.md-typeset .band {
+  position: relative;
+  padding: 0.2rem 0 2.4rem;
+  margin: 2.6rem 0 2.8rem;
+}
+
+.md-typeset .band::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  background: var(--h-surface);
+}
+
+/* Paint the section's own content above the tint. */
+.md-typeset .band > * {
+  position: relative;
+}
+
+/* The tint's own edges already separate the section, above and below, so
+   neither its heading nor the next one needs a rule as well. */
+.md-typeset .band + h2 {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.md-typeset .band > h2 {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 1.8rem;
+}
+
+/* 100vw counts the scrollbar, so the tint can be a few pixels wider than the
+   page and cause sideways scroll. Clip at .md-main, which is exactly the
+   viewport width: clipping any narrower would cut the band's own edges off. */
+.md-main {
+  overflow-x: clip;
+}
+
+/* --------------------------------------------------------------------------
+   Roadmap: milestone list.
+   Replaces the old pairing of a vertical timeline diagram and a set of bold
+   lead paragraphs that repeated the same five names. The number and title are
+   the timeline; the text beside them is the content.
+   -------------------------------------------------------------------------- */
+
+.md-typeset .ms {
+  list-style: none;
+  margin: 1.5rem 0 1.7rem;
+  padding: 0;
+}
+
+.md-typeset .ms__item {
+  display: flex;
+  gap: 1.05rem;
+  position: relative;
+  padding-bottom: 1.5rem;
+  max-width: none;
+}
+
+.md-typeset .ms__item:last-child { padding-bottom: 0; }
+
+/* the connector, which is what the removed diagram used to draw */
+.md-typeset .ms__item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 0.87rem;
+  top: 2.05rem;
+  bottom: 0.3rem;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--h-surface-line);
+}
+
+.md-typeset .ms__n {
+  flex: 0 0 auto;
+  width: 1.74rem;
+  height: 1.74rem;
+  border-radius: 100px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  background: var(--h-cherry);
+  color: var(--h-ice);
+}
+
+/* Three states, all of them legible. Done is SOLID, because finished work
+   should not look broken: a near-white circle on a white page reads as
+   disabled, not as complete. Cherry stays reserved for the current trimester,
+   and later is an outline with enough weight to be read on purpose. */
+.md-typeset .ms--done .ms__n {
+  background: var(--h-arsenic);
+  color: var(--h-ice);
+  box-shadow: none;
+}
+
+.md-typeset .ms--next .ms__n {
+  background: transparent;
+  color: var(--md-default-fg-color--light);
+  box-shadow: inset 0 0 0 2px var(--h-steel);
+}
+
+.md-typeset .ms__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: 0.16rem;
+}
+
+.md-typeset .ms__title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: -0.014em;
+  line-height: 1.3;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .ms__what {
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  line-height: 1.66;
+  max-width: 68ch;
+  color: var(--md-default-fg-color--light);
+}
+
+/* The overview is the page's centrepiece and wants the full column. Markdown
+   wraps a bare <svg> in a paragraph, which brand.css caps at 78ch. */
+.md-typeset .ov-scroll {
+  max-width: none;
+  margin: 1.6rem 0 2.6rem;
+}
+
+.md-typeset .ov-scroll svg {
+  display: block;
+}
+
+@media screen and (max-width: 59.9375em) {
+  .md-typeset .ov-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .md-typeset .ov-scroll svg {
+    min-width: 720px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Trimester band status. All three used to be Cherry, which left Cherry
+   meaning nothing. Done is quiet, now is Cherry, later is an outline, the same
+   language as the rail above and the track on the homepage.
+   -------------------------------------------------------------------------- */
+
+.md-typeset .tri-band--done {
+  border-left-color: var(--h-arsenic);
+}
+.md-typeset .tri-band--done .tri-band__num {
+  background: var(--h-arsenic);
+  color: var(--h-ice);
+}
+
+.md-typeset .tri-band--next {
+  border-left-color: var(--h-steel);
+}
+.md-typeset .tri-band--next .tri-band__num {
+  background: transparent;
+  color: var(--md-default-fg-color--light);
+  box-shadow: inset 0 0 0 2px var(--h-steel);
+}
+
+/* On a tint, surfaces go white, or the band header would vanish into it. */
+.md-typeset .band .tri-band {
+  background: var(--md-default-bg-color);
+}
+
+/* The current trimester's months, lifted in dark the way the track's are. */
+[data-md-color-scheme="slate"] .md-typeset .ov-now { fill: #ff5570; }
+
+/* --------------------------------------------------------------------------
+   Trimester body: milestones left, a rail on the right.
+   The milestone text is capped near 68ch for readability, which on a full
+   width page left roughly a third of the column empty. The badges and the
+   deliverable move into that space instead of stacking underneath.
+   -------------------------------------------------------------------------- */
+
+@media screen and (min-width: 70em) {
+  .md-typeset .tri__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 2.8rem;
+    align-items: start;
+  }
+  .md-typeset .tri__main .ms { margin-top: 0.4rem; }
+  .md-typeset .tri__rail  { padding-top: 0.5rem; }
+}
+
+.md-typeset .tri__rail .badge { margin-bottom: 0.34rem; }
+
+/* --------------------------------------------------------------------------
+   .deliver — what you can show at the end of a trimester.
+   This was a stock `success` admonition, which ships Material's green. Green
+   belongs to nothing else on this site, so it read as an import from another
+   design. Brand neutrals with one Cherry mark instead.
+   -------------------------------------------------------------------------- */
+
+.md-typeset .deliver {
+  margin-top: 1.5rem;
+  padding: 1.05rem 1.15rem 1.15rem;
+  border: 1px solid var(--h-surface-line);
+  border-top: 3px solid var(--h-cherry);
+  border-radius: 0 0 var(--h-radius) var(--h-radius);
+  background: var(--md-default-bg-color);
+  max-width: none;
+}
+
+.md-typeset .deliver__label {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--h-cherry);
+  margin-bottom: 0.55rem;
+}
+
+.md-typeset .deliver__what {
+  display: block;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: var(--md-default-fg-color--light);
+  max-width: none;
+}
+
+/* On the tint the panel keeps the page colour, like the header above it. */
+.md-typeset .band .deliver {
+  background: var(--md-default-bg-color);
+}
+
+/* --------------------------------------------------------------------------
+   .fin — the closing section. Two columns, so the last block does not leave
+   the same empty right third the trimesters used to.
+   The figure is an asymptote: the curve closes on DONE without reaching it,
+   which is both the training curve they have watched all year and the honest
+   answer to whether you are ever finished.
+   -------------------------------------------------------------------------- */
+
+@media screen and (min-width: 70em) {
+  .md-typeset .fin {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: center;
+  }
+}
+
+.md-typeset .fin__text > :first-child { margin-top: 0; }
+.md-typeset .fin__text > :last-child  { margin-bottom: 0; }
+
+.md-typeset .fin__figure { max-width: 430px; width: 100%; justify-self: end; }
+.md-typeset .fin__svg { display: block; }
+
+/* The curve draws itself, then the end point arrives. pathLength="1" makes the
+   dash values independent of the path's real length. */
+.md-typeset .fin__curve {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: fin-draw 1.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.35s forwards;
+}
+
+@keyframes fin-draw { to { stroke-dashoffset: 0; } }
+
+.md-typeset .fin__dot {
+  opacity: 0;
+  animation: fin-arrive 0.45s ease-out 2.1s forwards;
+}
+
+@keyframes fin-arrive { to { opacity: 1; } }
+
+/* brand.css already collapses durations under prefers-reduced-motion, which
+   would leave the curve drawn but invisible. Hold it fully drawn instead. */
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .fin__curve { stroke-dashoffset: 0; }
+  .md-typeset .fin__dot   { opacity: 1; }
+}

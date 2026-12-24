@@ -1,110 +1,196 @@
-<div class="hero" markdown>
+---
+hide:
+  - navigation
+  - toc
+---
+
+<div class="opener" markdown>
+<div class="opener__text" markdown>
+<span class="opener__kicker">Holberton School Albania</span>
 
 # Don't learn tech. Build it.
 
 <hr class="h-rule">
 
 Nine months from your first commit to a portfolio you can put in front of an
-employer. You'll learn to work with data, train models, and build with AI —
-in that order, because each one rests on the last.
+employer. Data first, then models, then AI, in that order, because each one
+rests on the last.
 
 [Start here](01-tools/index.md){ .h-button }
+[See the roadmap](roadmap.md){ .h-button .h-button--ghost }
 
 </div>
+<div class="opener__figure">
+<svg viewBox="0 0 440 340" role="img" aria-labelledby="net-title net-desc" style="width:100%;height:auto">
+<title id="net-title">A small neural network</title>
+<desc id="net-desc">Four layers of nodes joined by faint connections. One route through the network is picked out in red, from a node in the first layer through the second and third to a single larger output node on the right.</desc>
+<line x1="50" y1="50" x2="170" y2="80" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="50" y1="50" x2="170" y2="140" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="50" y1="50" x2="170" y2="200" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="50" y1="50" x2="170" y2="260" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="50" y1="110" x2="170" y2="80" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="50" y1="110" x2="170" y2="140" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="50" y1="110" x2="170" y2="200" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="50" y1="110" x2="170" y2="260" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="50" y1="170" x2="170" y2="80" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="50" y1="170" x2="170" y2="140" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="50" y1="170" x2="170" y2="200" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="50" y1="170" x2="170" y2="260" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="50" y1="230" x2="170" y2="80" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="50" y1="230" x2="170" y2="140" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="50" y1="230" x2="170" y2="200" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="50" y1="230" x2="170" y2="260" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="50" y1="290" x2="170" y2="80" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="50" y1="290" x2="170" y2="140" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="50" y1="290" x2="170" y2="260" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="170" y1="80" x2="290" y2="110" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="170" y1="80" x2="290" y2="170" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="170" y1="80" x2="290" y2="230" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="170" y1="140" x2="290" y2="110" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="170" y1="140" x2="290" y2="170" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="170" y1="140" x2="290" y2="230" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="170" y1="200" x2="290" y2="110" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="170" y1="200" x2="290" y2="230" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="170" y1="260" x2="290" y2="110" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="170" y1="260" x2="290" y2="170" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="170" y1="260" x2="290" y2="230" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="290" y1="110" x2="390" y2="170" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="290" y1="230" x2="390" y2="170" stroke="var(--h-surface-line)" stroke-width="1"/>
+<line x1="50" y1="290" x2="170" y2="200" stroke="var(--h-cherry)" stroke-width="2.2"/>
+<line x1="170" y1="200" x2="290" y2="170" stroke="var(--h-cherry)" stroke-width="2.2"/>
+<line x1="290" y1="170" x2="390" y2="170" stroke="var(--h-cherry)" stroke-width="2.2"/>
+<circle cx="50" cy="50" r="7" fill="var(--md-default-bg-color)" stroke="var(--md-default-fg-color--lighter)" stroke-width="1.6"/>
+<circle cx="50" cy="110" r="7" fill="var(--md-default-bg-color)" stroke="var(--md-default-fg-color--lighter)" stroke-width="1.6"/>
+<circle cx="50" cy="170" r="7" fill="var(--md-default-bg-color)" stroke="var(--md-default-fg-color--lighter)" stroke-width="1.6"/>
+<circle cx="50" cy="230" r="7" fill="var(--md-default-bg-color)" stroke="var(--md-default-fg-color--lighter)" stroke-width="1.6"/>
+<circle cx="50" cy="290" r="8" fill="var(--h-cherry)"/>
+<circle cx="170" cy="80" r="7" fill="var(--md-default-bg-color)" stroke="var(--md-default-fg-color--lighter)" stroke-width="1.6"/>
+<circle cx="170" cy="140" r="7" fill="var(--md-default-bg-color)" stroke="var(--md-default-fg-color--lighter)" stroke-width="1.6"/>
+<circle cx="170" cy="200" r="8" fill="var(--h-cherry)"/>
+<circle cx="170" cy="260" r="7" fill="var(--md-default-bg-color)" stroke="var(--md-default-fg-color--lighter)" stroke-width="1.6"/>
+<circle cx="290" cy="110" r="7" fill="var(--md-default-bg-color)" stroke="var(--md-default-fg-color--lighter)" stroke-width="1.6"/>
+<circle cx="290" cy="170" r="8" fill="var(--h-cherry)"/>
+<circle cx="290" cy="230" r="7" fill="var(--md-default-bg-color)" stroke="var(--md-default-fg-color--lighter)" stroke-width="1.6"/>
+<circle cx="390" cy="170" r="20" fill="var(--h-cherry)" opacity="0.14"/>
+<circle cx="390" cy="170" r="12" fill="var(--h-cherry)"/>
+</svg>
+</div>
+</div>
 
-## What you'll become
+<div class="track-scroll">
+<svg class="track" viewBox="0 0 1100 200" role="img" aria-labelledby="trk-title trk-desc" style="width:100%;height:auto;font-family:var(--md-text-font-family, system-ui, sans-serif)">
+<title id="trk-title">The nine-month track</title>
+<desc id="trk-desc">A rail across nine months with three stations. The first, Data Analyst, months one to three, is complete and marked with a tick. The second, Machine Learning Engineer, months four to six, is the current stage and is marked you are here. The third, AI Engineer, months seven to nine, is still ahead. The rail is filled in red up to the second station and pale grey after it.</desc>
+<text x="70" y="27" font-size="11.5" font-weight="700" letter-spacing="2.4" fill="var(--md-default-fg-color--lighter)">THE NINE MONTHS</text>
+<rect x="487" y="14" width="126" height="24" rx="12" fill="var(--h-cherry)"/>
+<text x="550" y="26" dy="0.36em" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.3" fill="#ffffff">YOU ARE HERE</text>
+<line x1="550" y1="38" x2="550" y2="52" stroke="var(--h-cherry)" stroke-width="2"/>
+<line x1="70" y1="70" x2="1030" y2="70" stroke="var(--h-surface-line)" stroke-width="6" stroke-linecap="round"/>
+<line x1="70" y1="70" x2="550" y2="70" stroke="var(--h-cherry)" stroke-width="6" stroke-linecap="round"/>
+<circle cx="230" cy="70" r="13" fill="var(--h-cherry)"/>
+<path d="M 224 70 l 4.5 4.5 L 237 65" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="550" cy="70" r="25" fill="var(--h-cherry)" opacity="0.16"/>
+<circle cx="550" cy="70" r="16" fill="var(--h-cherry)"/>
+<circle cx="550" cy="70" r="6" fill="#ffffff"/>
+<circle cx="870" cy="70" r="13" fill="var(--md-default-bg-color)" stroke="var(--md-default-fg-color--lighter)" stroke-width="2.5"/>
+<text x="230" y="118" text-anchor="middle" font-size="17" font-weight="700" letter-spacing="-0.3" fill="var(--md-default-fg-color)">Data Analyst</text>
+<text x="230" y="139" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.3" fill="var(--md-default-fg-color--lighter)">MONTHS 1 TO 3</text>
+<text x="230" y="163" text-anchor="middle" font-size="12.5" fill="var(--md-default-fg-color--light)">Python, pandas, SQL, statistics</text>
+<text x="230" y="181" text-anchor="middle" font-size="12.5" fill="var(--md-default-fg-color--light)">and the classic models</text>
+<text x="550" y="118" text-anchor="middle" font-size="17" font-weight="700" letter-spacing="-0.3" fill="var(--md-default-fg-color)">Machine Learning Engineer</text>
+<text class="trk-now" x="550" y="139" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.3" fill="var(--h-cherry)">MONTHS 4 TO 6</text>
+<text x="550" y="163" text-anchor="middle" font-size="12.5" fill="var(--md-default-fg-color--light)">Neural networks, computer vision,</text>
+<text x="550" y="181" text-anchor="middle" font-size="12.5" fill="var(--md-default-fg-color--light)">and training a model properly</text>
+<text x="870" y="118" text-anchor="middle" font-size="17" font-weight="700" letter-spacing="-0.3" fill="var(--md-default-fg-color--lighter)">AI Engineer</text>
+<text x="870" y="139" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.3" fill="var(--md-default-fg-color--lighter)">MONTHS 7 TO 9</text>
+<text x="870" y="163" text-anchor="middle" font-size="12.5" fill="var(--md-default-fg-color--lighter)">PyTorch, NLP, retrieval, agents</text>
+<text x="870" y="181" text-anchor="middle" font-size="12.5" fill="var(--md-default-fg-color--lighter)">and products built on models</text>
+</svg>
+</div>
 
-Three roles the industry hires for, plus the habits that get you hired. You
-work through the roles in sequence, and each one leaves you with skills that
-stand on their own.
+<div class="band" markdown>
+
+## Start where you are
 
 <div class="grid cards" markdown>
+
+-   :material-tools: **Tools**
+
+    ---
+
+    Linux, Git, notebooks and the Python you need before anything else.
+
+    [Open](01-tools/index.md)
+
+-   :material-lightbulb-outline: **Fundamentals**
+
+    ---
+
+    What machine learning actually is, and how to frame a problem for it.
+
+    [Open](02-fundamentals/index.md)
 
 -   :material-chart-box-outline: **Data Analyst**
 
     ---
 
-    Get data out of messy sources and make it say something useful. Python,
-    pandas, SQL, visualisation, statistics, and the classic models that still
-    solve most business problems.
+    Maths and tools, real data, and the classic models that still solve most
+    problems.
+
+    [Open](t1-maths-tools/index.md)
 
 -   :material-chart-timeline-variant: **Machine Learning Engineer**
 
     ---
 
-    Go deeper than the classic models. Neural networks, computer vision, and
-    the work of training something well and getting it running in production.
+    Neural networks from scratch, then Keras, optimisation and diagnosis.
 
--   :material-robot-outline: **AI Engineer**
+    [Open](t2-neural-nets/index.md)
 
-    ---
-
-    Build products on top of language models. NLP, retrieval augmented
-    generation, agents, and the tooling that connects models to real systems.
-
--   :material-account-voice: **Ready for the room**
+-   :material-rocket-launch-outline: **Projects**
 
     ---
 
-    Explain your work to people who do not code. Handle a technical interview
-    and a whiteboard. Pick up an unfamiliar tool quickly, because the one you
-    learn today will be replaced.
+    Every project brief, from the first one to the final portfolio piece.
+
+    [Open](projects/index.md)
+
+-   :material-account-voice: **Interview prep**
+
+    ---
+
+    The questions you will be asked, and what a weak answer sounds like.
+
+    [Open](interview-prep/index.md)
 
 </div>
 
-## The path
+</div>
 
-<svg viewBox="0 0 680 435" role="img" aria-labelledby="path-title path-desc" style="width:100%;height:auto;margin:1.4rem 0;font-family:var(--md-text-font-family, system-ui, sans-serif)">
-<title id="path-title">The nine-month path</title>
-<desc id="path-desc">Three stages over nine months. First, Data Analyst: Python, pandas, SQL, visualisation, statistics and classic machine learning models. Second, Machine Learning Engineer: deep learning, computer vision, training and deployment. Third, AI Engineer: natural language processing, retrieval augmented generation, agents and shipping products built on models. The programme ends with a portfolio project.</desc>
-<line x1="40" y1="78" x2="40" y2="310" stroke="var(--h-steel)" stroke-width="2"/>
-<rect x="74" y="30" width="586" height="96" rx="12" fill="var(--h-surface)" stroke="var(--h-surface-line)"/>
-<circle cx="40" cy="78" r="13" fill="var(--h-cherry)"/>
-<text x="40" y="78" dy="0.36em" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">1</text>
-<text x="94" y="66" font-size="17" font-weight="700" fill="var(--md-default-fg-color)">Data Analyst</text>
-<text x="642" y="66" text-anchor="end" font-size="12" fill="var(--h-space)">Months 1&#8211;3</text>
-<text x="94" y="94" font-size="13" fill="var(--h-graphite)">Python, pandas, SQL, visualisation, statistics, classic ML models</text>
-<rect x="74" y="146" width="586" height="96" rx="12" fill="var(--h-surface)" stroke="var(--h-surface-line)"/>
-<circle cx="40" cy="194" r="13" fill="var(--h-cherry)"/>
-<text x="40" y="194" dy="0.36em" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">2</text>
-<text x="94" y="182" font-size="17" font-weight="700" fill="var(--md-default-fg-color)">Machine Learning Engineer</text>
-<text x="642" y="182" text-anchor="end" font-size="12" fill="var(--h-space)">Months 4&#8211;6</text>
-<text x="94" y="210" font-size="13" fill="var(--h-graphite)">Deep learning, computer vision, training at scale, deployment</text>
-<rect x="74" y="262" width="586" height="96" rx="12" fill="var(--h-surface)" stroke="var(--h-surface-line)"/>
-<circle cx="40" cy="310" r="13" fill="var(--h-cherry)"/>
-<text x="40" y="310" dy="0.36em" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3</text>
-<text x="94" y="298" font-size="17" font-weight="700" fill="var(--md-default-fg-color)">AI Engineer</text>
-<text x="642" y="298" text-anchor="end" font-size="12" fill="var(--h-space)">Months 7&#8211;9</text>
-<text x="94" y="326" font-size="13" fill="var(--h-graphite)">NLP, RAG, agents, MCP, shipping products built on models</text>
-<rect x="74" y="382" width="586" height="44" rx="22" fill="var(--h-cherry)"/>
-<text x="367" y="404" dy="0.36em" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">A portfolio project, and the interview that follows</text>
-</svg>
+## Four habits that decide how far you get
 
-Each stage assumes the one above it. Skipping ahead usually costs more time
-than it saves.
+<div class="grid cards habits" markdown>
 
-[See the full roadmap](roadmap.md){ .h-button .h-button--ghost }
+-   :material-keyboard-outline:{ .habit__icon } **Type it out**
 
-## How to work through it
+    Copying teaches nothing. The mistakes you make are the lesson.
 
-!!! tip "Read less, build more"
+-   :material-notebook-edit-outline:{ .habit__icon } **Keep a note**
 
-    Every tutorial ends with something running on your machine. If you finish a
-    page and nothing runs, you skipped the part that mattered.
+    After each page: what you built, what broke, how you fixed it.
 
-- Type the code out rather than copying it. The mistakes you make are the lesson.
-- Keep a short note after each page: what you built, what broke, how you fixed it.
-- When an example works, change something and predict the result before you run it.
-- Explain a concept to a classmate within a day of learning it. Teaching is the test.
+-   :material-flask-outline:{ .habit__icon } **Change one thing**
 
-!!! question "Stuck?"
+    When an example works, break it on purpose and predict the result.
 
-    Ask in the cohort channel before you lose an hour to it. If you spot an
-    error on a page, use the pencil icon at the top right to open a pull
-    request &mdash; the handbook improves because trainees fix it.
+-   :material-account-voice:{ .habit__icon } **Teach it**
 
----
+    Explain it to a classmate within a day. Teaching is the test.
 
-Built for Holberton School Albania. Questions and corrections:
+</div>
+
+<p class="note-line" markdown>:material-lifebuoy:{ .note-line__icon } **Stuck?** Ask in the cohort channel before you lose an hour to it. Spotted an error on a page? Use the pencil icon at the top right to open a pull request. The handbook improves because trainees fix it.</p>
+
+<p class="colophon" markdown>Built for Holberton School Albania. Questions and corrections:
 [evis.plaku@holbertonschool.com](mailto:evis.plaku@holbertonschool.com)
-or [open an issue](https://github.com/evisp/ml-handbook/issues).
+or [open an issue](https://github.com/evisp/ml-handbook/issues).</p>

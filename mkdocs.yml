@@ -181,8 +181,19 @@ exclude_docs: |
   08-llms/
   09-portfolio/
 
+  # ---- Trimester 2. These are ACTIVE in nav so you can build and preview.
+  #      Uncomment a line before pushing, to keep that block off the live site,
+  #      and comment its section in nav to match.
+  #  t2-neural-nets/
+  #  t2-vision/
+  #  t2-applied/
+
+  # 05-dl-fundamentals/, 06-dl-architectures/ and 07-nlp/ above are the OLD
+  # deep learning pages. t2-* replaces them. Delete those folders once you are
+  # sure nothing in them is worth lifting across.
+
 # ------------------------------------------------------------------------------
-# Navigation — Trimester 1
+# Navigation
 # ------------------------------------------------------------------------------
 
 nav:
@@ -232,6 +243,33 @@ nav:
           - Unsupervised Learning: t1-models/unsupervised-learning.md
           - Clustering: t1-models/clustering.md
           - Dimensionality Reduction: t1-models/dimensionality-reduction.md
+
+  - Machine Learning Engineer:
+      - Neural networks:
+          - t2-neural-nets/index.md
+          - From classification to a neuron: t2-neural-nets/neuron.md
+          - Building a network: t2-neural-nets/forward.md
+          - How a network learns: t2-neural-nets/backprop.md
+          - Deep learning with Keras: t2-neural-nets/keras.md
+          - Optimization: t2-neural-nets/optimization.md
+          - Regularization: t2-neural-nets/regularization.md
+          - When a model will not learn: t2-neural-nets/error-analysis.md
+
+      - Computer vision:
+          - t2-vision/index.md
+          - Why images break dense networks: t2-vision/why-convolution.md
+          - Convolution and pooling: t2-vision/convolution-pooling.md
+          - Convolutional networks: t2-vision/cnns.md
+          - Classic architectures: t2-vision/architectures.md
+          - Data augmentation: t2-vision/augmentation.md
+          - Transfer learning: t2-vision/transfer-learning.md
+
+      - Applications:
+          - t2-applied/index.md
+          - Detection, boxes and metrics: t2-applied/detection.md
+          - Object detection with YOLO: t2-applied/yolo.md
+          - Sequences and recurrence: t2-applied/sequences.md
+          - Time series forecasting: t2-applied/time-series.md
 
   - Projects:
       - projects/index.md

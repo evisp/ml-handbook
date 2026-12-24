@@ -1,7 +1,7 @@
 # Neural networks
 
-<span class="badge">7 pages</span>
-<span class="badge">about 8 hours of reading</span>
+<span class="badge">8 pages</span>
+<span class="badge">about 9 hours of reading</span>
 <span class="badge">Needs: Classic models</span>
 
 You finished trimester one able to call a model and judge whether it worked.

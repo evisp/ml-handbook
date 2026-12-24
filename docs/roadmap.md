@@ -6,7 +6,7 @@ each point, and what you will have to show for it.
 
 <svg viewBox="0 0 680 190" role="img" aria-labelledby="ov-title ov-desc" style="width:100%;height:auto;margin:1.4rem 0;font-family:var(--md-text-font-family, system-ui, sans-serif)">
 <title id="ov-title">The nine-month roadmap</title>
-<desc id="ov-desc">Three trimesters with five milestones each. Trimester one, Data Analyst, months one to three. Trimester two, Machine Learning Engineer, months four to six. Trimester three, AI Engineer, months seven to nine. A marker shows the current position in the programme.</desc>
+<desc id="ov-desc">Three trimesters with five milestones each. Trimester one, Data Analyst, months one to three. Trimester two, Machine Learning Engineer, months four to six. Trimester three, AI Engineer, months seven to nine. The first four milestones are complete and a marker shows the current position at the fifth.</desc>
 <text x="123" y="22" text-anchor="middle" font-size="11" fill="var(--h-space)">Trimester 1</text>
 <text x="123" y="42" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--md-default-fg-color)">Data Analyst</text>
 <text x="123" y="60" text-anchor="middle" font-size="11" fill="var(--h-space)">Months 1 to 3</text>
@@ -24,12 +24,12 @@ each point, and what you will have to show for it.
 <line x1="477" y1="100" x2="637" y2="100" stroke="var(--h-steel)" stroke-width="2"/>
 <line x1="226" y1="100" x2="237" y2="100" stroke="var(--h-steel)" stroke-width="2" stroke-dasharray="3 3"/>
 <line x1="443" y1="100" x2="454" y2="100" stroke="var(--h-steel)" stroke-width="2" stroke-dasharray="3 3"/>
-<circle cx="43" cy="100" r="13" fill="none" stroke="var(--h-cherry)" stroke-width="2" opacity="0.45"/>
 <circle cx="43" cy="100" r="8" fill="var(--h-cherry)"/>
-<circle cx="83" cy="100" r="8" fill="var(--md-default-bg-color)" stroke="var(--h-steel)" stroke-width="2"/>
-<circle cx="123" cy="100" r="8" fill="var(--md-default-bg-color)" stroke="var(--h-steel)" stroke-width="2"/>
-<circle cx="163" cy="100" r="8" fill="var(--md-default-bg-color)" stroke="var(--h-steel)" stroke-width="2"/>
-<circle cx="203" cy="100" r="8" fill="var(--md-default-bg-color)" stroke="var(--h-steel)" stroke-width="2"/>
+<circle cx="83" cy="100" r="8" fill="var(--h-cherry)"/>
+<circle cx="123" cy="100" r="8" fill="var(--h-cherry)"/>
+<circle cx="163" cy="100" r="8" fill="var(--h-cherry)"/>
+<circle cx="203" cy="100" r="13" fill="none" stroke="var(--h-cherry)" stroke-width="2" opacity="0.45"/>
+<circle cx="203" cy="100" r="8" fill="var(--h-cherry)"/>
 <circle cx="260" cy="100" r="8" fill="var(--md-default-bg-color)" stroke="var(--h-steel)" stroke-width="2"/>
 <circle cx="300" cy="100" r="8" fill="var(--md-default-bg-color)" stroke="var(--h-steel)" stroke-width="2"/>
 <circle cx="340" cy="100" r="8" fill="var(--md-default-bg-color)" stroke="var(--h-steel)" stroke-width="2"/>
@@ -40,9 +40,9 @@ each point, and what you will have to show for it.
 <circle cx="557" cy="100" r="8" fill="var(--md-default-bg-color)" stroke="var(--h-steel)" stroke-width="2"/>
 <circle cx="597" cy="100" r="8" fill="var(--md-default-bg-color)" stroke="var(--h-steel)" stroke-width="2"/>
 <circle cx="637" cy="100" r="8" fill="var(--md-default-bg-color)" stroke="var(--h-steel)" stroke-width="2"/>
-<polygon points="43,132 36,144 50,144" fill="var(--h-cherry)"/>
-<line x1="43" y1="144" x2="43" y2="158" stroke="var(--h-cherry)" stroke-width="2"/>
-<text x="43" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="var(--h-cherry)">you are here</text>
+<polygon points="203,132 196,144 210,144" fill="var(--h-cherry)"/>
+<line x1="203" y1="144" x2="203" y2="158" stroke="var(--h-cherry)" stroke-width="2"/>
+<text x="203" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="var(--h-cherry)">you are here</text>
 </svg>
 
 ---
@@ -88,9 +88,9 @@ read a formula and know what it is doing, not enough to sit an exam.
 **3. Move data with code.** NumPy and pandas until reshaping a dataset is
 faster than opening a spreadsheet. Filtering, grouping, joining, aggregating.
 
-**4. Get it and clean it.** Pull data from files, APIs, SQL and NoSQL
-databases. Then handle what is missing, duplicated, mistyped or quietly wrong,
-which is most of it.
+**4. Get it and clean it.** Pull data from files, web pages and APIs. Then
+handle what is missing, duplicated, mistyped or quietly wrong, which is most of
+it.
 
 **5. Explain it, then predict.** Visualisation and statistics that hold up to
 questioning. Then your first models: linear and tree based methods for when you
@@ -100,8 +100,10 @@ have labels, clustering and dimensionality reduction for when you do not.
 <span class="badge">NumPy</span>
 <span class="badge">pandas</span>
 <span class="badge">Matplotlib</span>
+<span class="badge">seaborn</span>
+<span class="badge">Web scraping</span>
+<span class="badge">APIs</span>
 <span class="badge">SQL</span>
-<span class="badge">MongoDB</span>
 <span class="badge">scikit-learn</span>
 <span class="badge">Git and GitHub</span>
 <span class="badge">Statistics</span>
@@ -159,8 +161,9 @@ training, or the question, and fix the right one.
 augmentation, transfer learning and object detection. A vision problem solved
 end to end.
 
-**5. Teach it to remember.** Recurrent networks and sequences, built fluently
-in Keras and TensorFlow rather than copied from a tutorial.
+**5. Teach it to remember.** Recurrent networks and sequences, then forecasting,
+where the order of the data is the whole problem and the usual shuffling tricks
+quietly destroy the answer.
 
 <span class="badge">TensorFlow</span>
 <span class="badge">Keras</span>
@@ -169,7 +172,10 @@ in Keras and TensorFlow rather than copied from a tutorial.
 <span class="badge">RNNs</span>
 <span class="badge">Optimisation</span>
 <span class="badge">Regularisation</span>
+<span class="badge">Data augmentation</span>
 <span class="badge">Transfer learning</span>
+<span class="badge">Object detection</span>
+<span class="badge">Time series</span>
 <span class="badge">Error analysis</span>
 
 !!! success "What you can show at the end"
@@ -190,11 +196,11 @@ them, which is a different job and the one most companies are hiring for.
 
 <svg viewBox="0 0 560 320" role="img" aria-labelledby="t3-title t3-desc" style="width:100%;max-width:560px;height:auto;margin:1.2rem 0;font-family:var(--md-text-font-family, system-ui, sans-serif)">
 <title id="t3-title">Trimester three milestones</title>
-<desc id="t3-desc">Five milestones: forecast what comes next, turn language into numbers, understand the machine behind the chatbot, ground it in your own data, and let it act.</desc>
+<desc id="t3-desc">Five milestones: pick up PyTorch, turn language into numbers, understand the machine behind the chatbot, ground it in your own data, and let it act.</desc>
 <line x1="32" y1="36" x2="32" y2="284" stroke="var(--h-steel)" stroke-width="2"/>
 <circle cx="32" cy="36" r="17" fill="var(--h-cherry)"/>
 <text x="32" y="36" dy="0.36em" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
-<text x="68" y="36" dy="0.36em" font-size="15.5" font-weight="700" fill="var(--md-default-fg-color)">Forecast what comes next</text>
+<text x="68" y="36" dy="0.36em" font-size="15.5" font-weight="700" fill="var(--md-default-fg-color)">Pick up PyTorch</text>
 <circle cx="32" cy="98" r="17" fill="var(--h-cherry)"/>
 <text x="32" y="98" dy="0.36em" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
 <text x="68" y="98" dy="0.36em" font-size="15.5" font-weight="700" fill="var(--md-default-fg-color)">Turn language into numbers</text>
@@ -209,8 +215,10 @@ them, which is a different job and the one most companies are hiring for.
 <text x="68" y="284" dy="0.36em" font-size="15.5" font-weight="700" fill="var(--md-default-fg-color)">Let it act</text>
 </svg>
 
-**1. Forecast what comes next.** Time series, where the order of the data is
-the whole problem and the usual shuffling tricks quietly destroy the answer.
+**1. Pick up PyTorch.** The framework most research and almost all language
+model tooling is written in. You already know what a training loop does, so
+this is translation rather than new theory, and it is what lets you read the
+code the rest of this trimester depends on.
 
 **2. Turn language into numbers.** NLP fundamentals and embeddings. How text
 becomes something a model can work with, and what gets lost on the way.
@@ -227,6 +235,8 @@ memorised.
 world rather than only describe them, and the judgment about when that is a
 good idea.
 
+<span class="badge">PyTorch</span>
+<span class="badge">Hugging Face</span>
 <span class="badge">NLP</span>
 <span class="badge">Embeddings</span>
 <span class="badge">Transformers</span>
@@ -235,7 +245,6 @@ good idea.
 <span class="badge">Vector databases</span>
 <span class="badge">Agents</span>
 <span class="badge">MCP</span>
-<span class="badge">Time series</span>
 <span class="badge">APIs</span>
 
 !!! success "What you can show at the end"

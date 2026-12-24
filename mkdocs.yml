@@ -253,6 +253,7 @@ nav:
           - Deep learning with Keras: t2-neural-nets/keras.md
           - Optimization: t2-neural-nets/optimization.md
           - Regularization: t2-neural-nets/regularization.md
+          - Hyperparameter tuning: t2-neural-nets/tuning.md
           - When a model will not learn: t2-neural-nets/error-analysis.md
 
       - Computer vision:

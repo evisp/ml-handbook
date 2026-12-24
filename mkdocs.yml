@@ -172,8 +172,6 @@ validation:
 
 exclude_docs: |
   07-nlp/
-  08-llms/
-  09-portfolio/
 
   # ---- Trimester 2. These are ACTIVE in nav so you can build and preview.
   #      Uncomment a line before pushing, to keep that block off the live site,

@@ -1,28 +1,30 @@
-# Byte-compiled / caches
+# ==============================================================================
+# ml-handbook
+#
+# This is a documentation repository, not a model training repo. Two rules:
+#
+#   1. Never commit site/. The GitHub Action builds and deploys it on push.
+#      Committing it adds thousands of generated files and causes conflicts.
+#
+#   2. Never blanket-ignore a file type that docs/ needs. Config files and
+#      images ARE the content here. Every pattern below that could touch a
+#      page is either anchored to the repo root with a leading slash, or has
+#      an explicit exception for docs/ at the bottom of this file.
+# ==============================================================================
+
+# ---- MkDocs build output ----------------------------------------------------
+site/
+
+# ---- Python caches and environments ----------------------------------------
 __pycache__/
 *.py[cod]
 *.pyo
-*.pyc
-*.pyd
 *.so
 *.dylib
 *.dll
-*.keras
-
-# Jupyter checkpoints and temp
-.ipynb_checkpoints
-*/.ipynb_checkpoints/*
-*.ipynb_convert*
-*.nbconvert.ipynb
-
-# Jupyter outputs (optional: keep if needed)
-# Uncomment to encourage reproducibility via re-run
-# *.ipynb
-
-# Virtual/envs and Python tooling
 .env
 .envrc
-.venv
+.venv/
 venv/
 env/
 ENV/
@@ -30,9 +32,8 @@ env.bak/
 venv.bak/
 pip-wheel-metadata/
 pip-wheel-*
-site-packages/
 
-# Packaging / build
+# ---- Packaging --------------------------------------------------------------
 build/
 dist/
 .eggs/
@@ -40,97 +41,80 @@ dist/
 *.egg
 *.whl
 
-# Logs and reports
+# ---- Jupyter ----------------------------------------------------------------
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# ---- Logs and experiment tracking -------------------------------------------
 *.log
 logs/
 wandb/
 mlruns/
 ray_results/
 lightning_logs/
+.tensorboard-info/
 
-# IDE/editor
+# ---- Editors and operating systems ------------------------------------------
 .vscode/
 .idea/
 *.code-workspace
-
-# OS files
 .DS_Store
 Thumbs.db
 
-# Data (project-specific - adjust paths)
-data/
-data_raw/
-data_raw/**
-data_tmp/
-data_tmp/**
-datasets/
-datasets/**
-!data/README.md
+# ---- Caches -----------------------------------------------------------------
+.cache/
+__cache__/
+.dvc/
+.metastore/
 
-# Checkpoints / models / artifacts
+# ---- Trained models, weights and checkpoints --------------------------------
+# These never belong in git. The backprop page has students write model.pkl,
+# and this is what stops it reaching a pull request.
 checkpoints/
-checkpoints/**
-outputs/
-outputs/**
-artifacts/
-artifacts/**
-models/
-models/**
 *.pt
 *.pth
 *.ckpt
 *.h5
+*.keras
 *.pkl
 *.joblib
 *.onnx
 *.tflite
 *.safetensors
-*.bin
 *.gguf
 *.engine
+*.bin
 
-# Compressed archives and large binaries
+# ---- Bulk working folders ---------------------------------------------------
+# Anchored with a leading slash so they match only at the repo root and can
+# never swallow a folder of the same name inside docs/.
+/data/
+/data_raw/
+/data_tmp/
+/datasets/
+/outputs/
+/artifacts/
+/models/
+/images/
+/videos/
+
+# ---- Heavy or binary data formats -------------------------------------------
+*.parquet
+*.feather
+*.arrow
+*.npz
+*.npy
 *.zip
 *.tar
 *.tar.gz
 *.tgz
 *.7z
 *.xz
-*.parquet
-*.feather
-*.arrow
-*.npz
-*.npy
-*.csv
-*.tsv
 *.pptx
 *.pptm
 
-# Cache from data/ML tools
-__cache__/
-.cache/
-.ipynb_checkpoints
-.dvc/
-.metastore/
-.tensorboard-info/
-
-
-# Config / model description
-*.yaml
-*.yml
-
-# Models
-*.onnx
-
-# Images
-*.jpg
-*.jpeg
-*.png
-*.bmp
-*.gif
-*.webp
-
-# Videos
+# ---- Video ------------------------------------------------------------------
 *.mp4
 *.mov
 *.avi
@@ -138,11 +122,50 @@ __cache__/
 *.wmv
 *.webm
 
-# Optional: ignore media folders completely
-images/
-videos/
+# ==============================================================================
+# EXCEPTIONS
+#
+# The patterns above would otherwise block real page content. Everything under
+# docs/ is handbook material and must be committable.
+# ==============================================================================
 
-.venv/
+# ---- Images: clutter at the repo root, content inside docs/ -----------------
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.bmp
+!docs/**/*.jpg
+!docs/**/*.jpeg
+!docs/**/*.png
+!docs/**/*.gif
+!docs/**/*.webp
+!docs/**/*.bmp
 
-# MkDocs build output (GitHub Actions builds and deploys this)
-site/
+# SVG is never ignored. Diagrams in this handbook are SVG by preference,
+# because they scale, follow dark mode, and diff as text.
+
+# ---- Small sample datasets used in tutorials --------------------------------
+*.csv
+*.tsv
+!docs/**/*.csv
+!docs/**/*.tsv
+
+# ==============================================================================
+# DELIBERATELY NOT IGNORED
+#
+# *.yaml and *.yml
+#   The previous version of this file ignored both. mkdocs.yml and
+#   .github/workflows/*.yml are the two files this site cannot build or deploy
+#   without. They survived only because git already tracked them, and a
+#   .gitignore rule has no effect on a file that is already tracked. The moment
+#   one of them was untracked, or a new workflow was added, it would have
+#   refused to stage with no error message. That is how a repository quietly
+#   breaks, so the rule is gone.
+#
+# requirements.txt
+#   Pinned on purpose. mkdocs 1.6.1, mkdocs-material 9.7.1,
+#   pymdown-extensions 10.21.3, pygments 2.20.0. Those versions are load
+#   bearing: earlier pymdown-extensions releases broke code block rendering.
+# ==============================================================================

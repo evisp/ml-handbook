@@ -171,12 +171,6 @@ validation:
 # ------------------------------------------------------------------------------
 
 exclude_docs: |
-  0X-portfolio/
-  02-math/
-  03-data/
-  04-core-ml/
-  05-dl-fundamentals/
-  06-dl-architectures/
   07-nlp/
   08-llms/
   09-portfolio/
